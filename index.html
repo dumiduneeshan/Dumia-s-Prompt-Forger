@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dumia's PromptForger — AI Image Prompt Builder + Fashion Studio</title>
+<meta name="description" content="AI image prompt builder for professionals. This prompt generator turns your idea into an AI photo/Image prompt, presets included">
+<meta name="keywords" content="ai image prompt generator free online, photography prompt generator turns your idea into an AI photo prompt ">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<style>
+:root{--pf-font:'Inter',system-ui,-apple-system,sans-serif;--pf-mono:'JetBrains Mono',ui-monospace,monospace;--pf-accent:#6366f1;--pf-accent-2:#8b5cf6;--pf-radius:14px;--pf-gpt:#10b981;--pf-fashion:#ec4899}
+[data-bs-theme="dark"]{--pf-bg:#0a0f1d;--pf-surface:#121a2c;--pf-surface-2:#182136;--pf-border:#263250;--pf-text:#e8edf7;--pf-muted:#8fa0c0;--pf-pill-bg:#1c2740;--pf-pill-text:#c7d3ec;--pf-accent-soft:rgba(99,102,241,.18)}
+[data-bs-theme="light"]{--pf-bg:#f4f6fb;--pf-surface:#fff;--pf-surface-2:#eef2f9;--pf-border:#dbe2ee;--pf-text:#0e1626;--pf-muted:#5b6a85;--pf-pill-bg:#eef2f9;--pf-pill-text:#33415c;--pf-accent-soft:rgba(79,70,229,.12)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+body{font-family:var(--pf-font);background:var(--pf-bg)!important;color:var(--pf-text);transition:background .2s,color .2s;-webkit-font-smoothing:antialiased;padding-bottom:78px}
+@media(min-width:1200px){body{padding-bottom:0}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf-navbar{background:var(--pf-surface);border-bottom:1px solid var(--pf-border);z-index:1040;padding:.55rem 0}
+.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.78rem;color:#fff;background:linear-gradient(135deg,var(--pf-accent),var(--pf-accent-2));letter-spacing:.5px;flex-shrink:0}
+.pf-mode-tabs .btn{font-weight:600;font-size:.74rem}
+.pf-card{background:var(--pf-surface);border:1px solid var(--pf-border);border-radius:var(--pf-radius);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.accordion-item.pf-acc{background:var(--pf-surface);border:1px solid var(--pf-border)!important;border-radius:var(--pf-radius)!important;margin-bottom:10px;overflow:hidden}
+.pf-acc .accordion-button{background:var(--pf-surface);color:var(--pf-text);font-weight:600;font-size:.86rem;padding:.8rem 1rem;box-shadow:none!important}
+.pf-acc .accordion-button:not(.collapsed){background:var(--pf-surface-2);color:var(--pf-text)}
+.pf-acc .accordion-button:focus{border-color:transparent}
+.pf-acc .accordion-body{padding:1rem}
+.step-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--pf-accent-soft);color:var(--pf-accent);font-size:.7rem;font-weight:700;margin-right:.55rem;flex-shrink:0}
+.step-badge.badge-gpt{background:rgba(16,185,129,.2);color:var(--pf-gpt)}
+.step-badge.badge-fashion{background:rgba(236,72,153,.18);color:var(--pf-fashion)}
+.hint{font-size:.64rem;font-weight:500;color:var(--pf-muted);margin-left:auto;padding-right:.35rem;text-transform:uppercase;letter-spacing:.04em}
+.form-label{font-size:.78rem;font-weight:600;color:var(--pf-text);margin-bottom:.35rem}
+.form-control,.form-select{background:var(--pf-surface-2);border-color:var(--pf-border);color:var(--pf-text);font-size:.82rem}
+.form-control:focus,.form-select:focus{background:var(--pf-surface-2);border-color:var(--pf-accent);color:var(--pf-text);box-shadow:0 0 0 .2rem var(--pf-accent-soft)}
+.form-control::placeholder{color:var(--pf-muted);opacity:.75}
+.form-check-label{color:var(--pf-text)}
+.form-check-input:checked{background-color:var(--pf-accent);border-color:var(--pf-accent)}
+.pf-mono{font-family:var(--pf-mono)!important;font-size:.78rem}
+.is-invalid-pf{border-color:#ef4444!important;box-shadow:0 0 0 .2rem rgba(239,68,68,.15)!important}
+.pf-error{color:#ef4444}
+.pf-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pf-pills.scroll{max-height:210px;overflow-y:auto;padding:2px}
+.pf-pill{font-size:.74rem;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--pf-border);background:var(--pf-pill-bg);color:var(--pf-pill-text);cursor:pointer;line-height:1.3;transition:all .15s;user-select:none}
+.pf-pill:hover{border-color:var(--pf-accent);color:var(--pf-accent)}
+.pf-pill.is-active{background:linear-gradient(135deg,var(--pf-accent),var(--pf-accent-2));border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(99,102,241,.35)}
+.pf-pill:focus-visible{outline:2px solid var(--pf-accent);outline-offset:2px}
+.pf-pills.fashion .pf-pill:hover{border-color:var(--pf-fashion);color:var(--pf-fashion)}
+.pf-pills.fashion .pf-pill.is-active{background:linear-gradient(135deg,var(--pf-fashion),#f472b6);box-shadow:0 2px 8px rgba(236,72,153,.35)}
+.pf-badge{background:var(--pf-accent-soft);color:var(--pf-accent);font-weight:700}
+.pf-cats{display:flex;flex-wrap:wrap;gap:5px}
+.pf-chip{font-size:.67rem;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid var(--pf-border);background:transparent;color:var(--pf-muted);cursor:pointer;transition:all .15s}
+.pf-chip:hover{border-color:var(--pf-accent);color:var(--pf-accent)}
+.pf-chip.is-active{background:var(--pf-accent);color:#fff;border-color:var(--pf-accent)}
+.pf-chip.chip-gpt{border-color:var(--pf-gpt);color:var(--pf-gpt)}
+.pf-chip.chip-gpt.is-active{background:var(--pf-gpt);color:#fff;border-color:var(--pf-gpt)}
+.pf-chip.chip-fashion{border-color:var(--pf-fashion);color:var(--pf-fashion)}
+.pf-chip.chip-fashion.is-active{background:var(--pf-fashion);color:#fff;border-color:var(--pf-fashion)}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 12px 14px;max-height:60vh;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:575.98px){.tpl-grid{grid-template-columns:1fr;max-height:42vh}}
+@media(min-width:1200px){.tpl-grid{max-height:calc(100vh - 260px)}}
+.pf-tpl{text-align:left;border:1px solid var(--pf-border);background:var(--pf-surface-2);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--pf-text);display:flex;flex-direction:column;gap:2px;transition:all .15s}
+.pf-tpl:hover{border-color:var(--pf-accent);transform:translateY(-1px)}
+.pf-tpl.is-gpt{border-left:3px solid var(--pf-gpt)}
+.pf-tpl.is-fashion{border-left:3px solid var(--pf-fashion)}
+.pf-tpl-title{font-size:.74rem;font-weight:600;line-height:1.3}
+.pf-tpl-title.is-code{font-family:var(--pf-mono);color:var(--pf-accent);font-size:.72rem}
+.pf-tpl-meta{font-size:.62rem;color:var(--pf-muted);line-height:1.35}
+.pf-tpl-cat{font-size:.57rem;color:var(--pf-gpt);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.pf-tpl-cat.cat-fashion{color:var(--pf-fashion)}
+.pf-video-badge{font-size:.55rem;background:#ef4444;color:#fff;padding:1px 5px;border-radius:4px;margin-left:4px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.pf-radio-card{display:flex;align-items:center;gap:8px;border:1px solid var(--pf-border);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--pf-surface-2);height:100%;transition:all .15s}
+.pf-radio-card input{accent-color:var(--pf-accent);flex-shrink:0}
+.pf-radio-card strong{display:block;font-size:.73rem}
+.pf-radio-card em{display:block;font-size:.59rem;color:var(--pf-muted);font-style:normal}
+.pf-radio-card:has(input:checked){border-color:var(--pf-accent);background:var(--pf-accent-soft)}
+.pf-radio-card.pf-gpt:has(input:checked){border-color:var(--pf-gpt);background:rgba(16,185,129,.12)}
+.hex-widget{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hex-widget input[type="color"]{width:40px;height:36px;border:1px solid var(--pf-border);border-radius:8px;background:transparent;padding:2px;cursor:pointer}
+.hex-widget .hex-text{width:112px;font-family:var(--pf-mono);text-transform:uppercase}
+.pf-swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pf-swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--pf-border);cursor:pointer;transition:transform .15s,border-color .15s;padding:0}
+.pf-swatch:hover{transform:scale(1.15);border-color:var(--pf-accent)}
+.pf-swatch:focus-visible{outline:2px solid var(--pf-accent);outline-offset:2px}
+.chatgpt-code-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:260px;overflow-y:auto;padding:4px;background:var(--pf-surface-2);border-radius:10px;border:1px solid var(--pf-border)}
+@media(max-width:575.98px){.chatgpt-code-grid{grid-template-columns:1fr}}
+.chatgpt-code-item{text-align:left;border:1px solid var(--pf-border);background:var(--pf-surface);border-radius:8px;padding:6px 8px;cursor:pointer;color:var(--pf-text);display:flex;flex-direction:column;gap:1px;font-size:.7rem;transition:all .12s}
+.chatgpt-code-item:hover{border-color:var(--pf-gpt);transform:translateY(-1px)}
+.chatgpt-code-item.is-active{border-color:var(--pf-gpt);background:rgba(16,185,129,.12);box-shadow:0 0 0 2px rgba(16,185,129,.18)}
+.chatgpt-code-item code{font-family:var(--pf-mono);color:var(--pf-accent);font-weight:700;font-size:.72rem}
+.chatgpt-code-item .cc-desc{font-size:.63rem;color:var(--pf-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chatgpt-banner{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:8px 12px;font-size:.73rem;color:var(--pf-text);margin-bottom:12px}
+.chatgpt-banner code{background:var(--pf-surface-2);padding:1px 5px;border-radius:4px;font-family:var(--pf-mono);color:var(--pf-gpt)}
+.fashion-banner{background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.3);border-radius:10px;padding:8px 12px;font-size:.73rem;color:var(--pf-text);margin-bottom:12px}
+.fashion-banner strong{color:var(--pf-fashion)}
+.pf-output-text{min-height:170px;font-size:.8rem;line-height:1.55;background:var(--pf-surface-2);color:var(--pf-text);border-color:var(--pf-border);resize:vertical}
+#negativeOutput{background:var(--pf-surface-2)}
+@media(min-width:1200px){.pf-output{position:sticky;top:78px}}
+@media(max-width:1199.98px){.pf-output{position:fixed;left:0;right:0;bottom:0;z-index:1045;max-height:88vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);border-radius:20px 20px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.5);margin:0}.pf-output.is-open{transform:translateY(0)}}
+.fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1044;display:none;background:linear-gradient(135deg,var(--pf-accent),var(--pf-accent-2));color:#fff;border:none;border-radius:999px;padding:11px 28px;font-weight:600;font-size:.84rem;box-shadow:0 8px 26px rgba(99,102,241,.45);cursor:pointer}
+@media(max-width:1199.98px){.fab{display:block}}
+.pf-drawer{background:var(--pf-surface)!important;color:var(--pf-text);width:400px!important}
+.pf-item{border:1px solid var(--pf-border);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--pf-surface-2)}
+.pf-item-head{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:var(--pf-muted);margin-bottom:5px;gap:8px}
+.pf-item-tag{text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--pf-accent)}
+.pf-item-tag.is-gpt{color:var(--pf-gpt)}
+.pf-item-tag.is-fashion{color:var(--pf-fashion)}
+.pf-item-text{font-size:.76rem;line-height:1.45;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pf-item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.pf-toast-wrap{bottom:0;right:0;z-index:2000}
+#toast{background:linear-gradient(135deg,var(--pf-accent),var(--pf-accent-2));color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--pf-border);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--pf-muted)}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand pf-navbar">
+  <div class="container-fluid gap-2">
+    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+      <span class="brand-mark" aria-hidden="true">PF</span>
+      <div class="lh-1 d-none d-lg-block">
+        <div class="fw-bold" style="font-size:.92rem">Dumia's Prompt Forger 1.0.0-beta.2 </div>
+        <small class="text-secondary" style="font-size:.66rem">AI prompt builder by <a href="https://dumidu.com.lk/">Dumidu Samarathunga</a></small>
+      </div>
+    </div>
+    <div class="btn-group pf-mode-tabs mx-auto" role="group" aria-label="Builder mode">
+      <input type="radio" class="btn-check" name="modeRadio" id="modeT2I" value="t2i" checked />
+      <label class="btn btn-sm btn-outline-primary" for="modeT2I">Text → Image</label>
+      <input type="radio" class="btn-check" name="modeRadio" id="modeI2I" value="i2i" />
+      <label class="btn btn-sm btn-outline-primary" for="modeI2I">Image → Image</label>
+      <input type="radio" class="btn-check" name="modeRadio" id="modeFashion" value="fashion" />
+      <label class="btn btn-sm btn-outline-danger" for="modeFashion">👗 Fashion</label>
+    </div>
+    <div class="d-flex gap-2 flex-shrink-0">
+      <button id="themeToggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle theme"><span id="themeIcon">🌙</span></button>
+      <button id="openDrawer" class="btn btn-sm btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#drawer">Drawer</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-3">
+  <div class="row g-3 align-items-start">
+
+    <!-- TEMPLATE LIBRARY -->
+    <div class="col-12 col-xl-3 order-2 order-xl-1">
+      <section class="card pf-card" aria-labelledby="tplTitle">
+        <div class="card-body pb-2">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 id="tplTitle" class="h6 mb-0 fw-bold">Template Library</h2>
+            <span class="badge rounded-pill pf-badge" id="tplCount">0</span>
+          </div>
+          <input id="tplSearch" class="form-control form-control-sm mb-2" type="search" placeholder="Search templates or codes…" aria-label="Search templates" />
+          <div class="pf-cats" id="tplCats" role="group" aria-label="Template categories"></div>
+        </div>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <p class="text-center text-secondary small py-3 mb-0" id="tplEmpty" hidden>No templates match your search.</p>
+      </section>
+    </div>
+
+    <!-- BUILDER -->
+    <div class="col-12 col-xl-6 order-1 order-xl-2">
+      <div class="accordion accordion-flush" id="builderAccordion">
+
+        <!-- CHATGPT SECTION -->
+        <div class="accordion-item pf-acc" id="chatgptSection" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accChatGPT" aria-expanded="true">
+              <span class="step-badge badge-gpt">✦</span> ChatGPT Short Code
+            </button>
+          </h2>
+          <div id="accChatGPT" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="chatgpt-banner">Type the code in ChatGPT with a photo attached. Example: <code>/headshot</code> plus your selfie → finished image.</div>
+              <div class="row g-2 mb-2">
+                <div class="col-7"><input class="form-control form-control-sm" id="chatgptSearch" placeholder="Search 302 codes…" /></div>
+                <div class="col-5"><select class="form-select form-select-sm" id="chatgptCatFilter"></select></div>
+              </div>
+              <div class="chatgpt-code-grid" id="chatgptCodeGrid"></div>
+              <div class="mt-3">
+                <label class="form-label" for="chatgptDetail">Add one line of detail (optional)</label>
+                <input class="form-control" id="chatgptDetail" placeholder="e.g. for my coffee brand, dark green, headline: Wake Up Better" />
+              </div>
+              <div class="mt-2 small text-secondary">Selected: <code id="chatgptSelected" class="pf-mono">none</code></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBJECT (t2i) -->
+        <div class="accordion-item pf-acc" id="subjectSection">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accSubject" aria-expanded="true">
+              <span class="step-badge">1</span> Subject &amp; Action
+            </button>
+          </h2>
+          <div id="accSubject" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="mb-3">
+                <label class="form-label" for="subjectInput">Primary subject</label>
+                <input id="subjectInput" class="form-control" type="text" autocomplete="off" placeholder="e.g. A futuristic samurai" />
+              </div>
+              <div>
+                <label class="form-label" for="actionInput">Action / pose / expression</label>
+                <input id="actionInput" class="form-control" type="text" autocomplete="off" placeholder="e.g. standing in the rain, looking toward the camera" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT (i2i) -->
+        <div class="accordion-item pf-acc" id="editSection" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accEdit" aria-expanded="true">
+              <span class="step-badge">1</span> Edit Instructions
+            </button>
+          </h2>
+          <div id="accEdit" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="mb-3">
+                <span class="form-label d-block">Edit type</span>
+                <div class="pf-pills" data-group="editType"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="instructionInput">What do you want to change?</label>
+                <textarea id="instructionInput" class="form-control" rows="2" placeholder="e.g. Replace the background with a sunlit tropical beach at golden hour"></textarea>
+              </div>
+              <div>
+                <span class="form-label d-block">Preservation locks</span>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="preserveFace" checked /><label class="form-check-label small" for="preserveFace">Preserve facial features</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="preservePose" checked /><label class="form-check-label small" for="preservePose">Preserve original pose</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="preserveLighting" /><label class="form-check-label small" for="preserveLighting">Preserve lighting</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="preserveGarment" checked /><label class="form-check-label small" for="preserveGarment">Preserve garment silhouette &amp; fit</label></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================== FASHION STUDIO ===================== -->
+        <div class="accordion-item pf-acc" data-fashion="1" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accFG" aria-expanded="true">
+              <span class="step-badge badge-fashion">F1</span> Garment &amp; Styling
+            </button>
+          </h2>
+          <div id="accFG" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="fashion-banner"><strong>Fashion Studio</strong> — garment, casting, pose and campaign controls. Everything compiles into a single editorial-grade prompt.</div>
+              <span class="form-label d-block">Garment category</span>
+              <div class="pf-pills fashion mb-3" id="garmentGroupPills"></div>
+              <span class="form-label d-block">Garment</span>
+              <div class="pf-pills fashion mb-3" id="garmentPills"></div>
+              <div class="mb-3">
+                <label class="form-label" for="garmentDetail">Garment detail / construction notes</label>
+                <input id="garmentDetail" class="form-control" placeholder="e.g. relaxed fit, dropped shoulder, tonal stitching, cropped hem" />
+              </div>
+              <span class="form-label d-block">Fabric / material</span>
+              <div class="pf-pills mb-3" data-group="fabric"></div>
+              <span class="form-label d-block">Garment colour</span>
+              <div class="hex-widget">
+                <input type="color" id="fHexPicker" value="#1E293B" aria-label="Garment colour" />
+                <input type="text" id="fHexText" class="form-control form-control-sm hex-text pf-mono" value="#1E293B" maxlength="7" spellcheck="false" aria-label="Garment hex colour" />
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" role="switch" id="fHexToggle" />
+                  <label class="form-check-label small" for="fHexToggle">Lock garment to this hex</label>
+                </div>
+              </div>
+              <p class="pf-error small mb-2" id="fHexError" hidden>Enter a valid 3- or 6-digit hex code.</p>
+              <div class="pf-swatches" id="fSwatches"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-fashion="1" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accFM" aria-expanded="true">
+              <span class="step-badge badge-fashion">F2</span> Model &amp; Casting
+            </button>
+          </h2>
+          <div id="accFM" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <span class="form-label d-block">Model type</span>
+              <div class="pf-pills mb-3" data-group="modelLook"></div>
+              <span class="form-label d-block">Age range (adults only)</span>
+              <div class="pf-pills mb-3" data-group="modelAge"></div>
+              <span class="form-label d-block">Skin tone</span>
+              <div class="pf-pills mb-3" data-group="skinTone"></div>
+              <span class="form-label d-block">Hair</span>
+              <div class="pf-pills" data-group="hair"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-fashion="1" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accFP" aria-expanded="true">
+              <span class="step-badge badge-fashion">F3</span> Pose Library <span class="hint" id="poseCountHint"></span>
+            </button>
+          </h2>
+          <div id="accFP" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="mb-3">
+                <label class="form-label" for="poseGroupSelect">Pose category</label>
+                <select class="form-select form-select-sm" id="poseGroupSelect"></select>
+              </div>
+              <div class="pf-pills fashion scroll" id="posePills"></div>
+              <p class="form-text mb-0 mt-2">Poses follow agency comp-card, editorial, runway and catalog conventions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-fashion="1" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accFC" aria-expanded="true">
+              <span class="step-badge badge-fashion">F4</span> Framing &amp; Camera
+            </button>
+          </h2>
+          <div id="accFC" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <span class="form-label d-block">Framing / body crop</span>
+              <div class="pf-pills mb-3" data-group="framing"></div>
+              <span class="form-label d-block">Camera angle</span>
+              <div class="pf-pills mb-3" data-group="fAngle"></div>
+              <span class="form-label d-block">Lens</span>
+              <div class="pf-pills" data-group="fLens"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-fashion="1" hidden>
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accFS" aria-expanded="true">
+              <span class="step-badge badge-fashion">F5</span> Campaign, Set &amp; Lighting
+            </button>
+          </h2>
+          <div id="accFS" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <span class="form-label d-block">Campaign type</span>
+              <div class="pf-pills mb-3" data-group="campaignType"></div>
+              <span class="form-label d-block">Set / location</span>
+              <div class="pf-pills mb-3" data-group="fSet"></div>
+              <span class="form-label d-block">Lighting</span>
+              <div class="pf-pills mb-3" data-group="fLighting"></div>
+              <span class="form-label d-block">Mood &amp; palette</span>
+              <div class="pf-pills mb-3" data-group="fMood"></div>
+              <span class="form-label d-block">Quality boosters</span>
+              <div class="pf-pills" data-group="fQuality"></div>
+            </div>
+          </div>
+        </div>
+        <!-- ===================== /FASHION STUDIO ===================== -->
+
+        <!-- GENERIC SECTIONS -->
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accStyle" aria-expanded="true">
+              <span class="step-badge">2</span> Art Style &amp; Medium <span class="hint">multi-select</span>
+            </button>
+          </h2>
+          <div id="accStyle" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body"><div class="pf-pills" data-group="styles"></div></div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accAngle" aria-expanded="true">
+              <span class="step-badge">3</span> Camera Angle &amp; Framing
+            </button>
+          </h2>
+          <div id="accAngle" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body"><div class="pf-pills" data-group="angle"></div></div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accGear" aria-expanded="false">
+              <span class="step-badge">4</span> Camera Gear &amp; Lens <span class="hint">advanced</span>
+            </button>
+          </h2>
+          <div id="accGear" class="accordion-collapse collapse" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="mb-3"><span class="form-label d-block">Lens</span><div class="pf-pills" data-group="lens"></div></div>
+              <div class="mb-3"><span class="form-label d-block">Aperture</span><div class="pf-pills" data-group="aperture"></div></div>
+              <div><span class="form-label d-block">Film look</span><div class="pf-pills" data-group="film"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accBg" aria-expanded="true">
+              <span class="step-badge">5</span> Background &amp; Environment
+            </button>
+          </h2>
+          <div id="accBg" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <div class="pf-pills mb-3" data-group="background"></div>
+              <span class="form-label d-block">Custom background colour</span>
+              <div class="hex-widget">
+                <input type="color" id="hexPicker" value="#1E293B" aria-label="Pick a background colour" />
+                <input type="text" id="hexText" class="form-control form-control-sm hex-text pf-mono" value="#1E293B" maxlength="7" spellcheck="false" aria-label="Hex colour code" />
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" role="switch" id="hexToggle" />
+                  <label class="form-check-label small" for="hexToggle">Apply solid hex background</label>
+                </div>
+              </div>
+              <p class="pf-error small mb-2" id="hexError" hidden>Enter a valid 3- or 6-digit hex code.</p>
+              <div class="pf-swatches" id="swatches"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accLight" aria-expanded="true">
+              <span class="step-badge">6</span> Lighting &amp; Atmosphere
+            </button>
+          </h2>
+          <div id="accLight" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body"><div class="pf-pills" data-group="lighting"></div></div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accMood" aria-expanded="true">
+              <span class="step-badge">7</span> Colour Palette &amp; Mood
+            </button>
+          </h2>
+          <div id="accMood" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body"><div class="pf-pills" data-group="mood"></div></div>
+          </div>
+        </div>
+
+        <div class="accordion-item pf-acc" data-generic="1">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accQuality" aria-expanded="false">
+              <span class="step-badge">8</span> Quality Boosters <span class="hint">multi-select</span>
+            </button>
+          </h2>
+          <div id="accQuality" class="accordion-collapse collapse" data-bs-parent="#builderAccordion">
+            <div class="accordion-body"><div class="pf-pills" data-group="quality"></div></div>
+          </div>
+        </div>
+
+        <!-- OUTPUT SETTINGS -->
+        <div class="accordion-item pf-acc">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accOut" aria-expanded="true">
+              <span class="step-badge">9</span> Target Platform &amp; Output
+            </button>
+          </h2>
+          <div id="accOut" class="accordion-collapse collapse show" data-bs-parent="#builderAccordion">
+            <div class="accordion-body">
+              <span class="form-label d-block">Target platform formatter</span>
+              <div class="row g-2 mb-3">
+                <div class="col-6 col-lg-3"><label class="pf-radio-card"><input type="radio" name="platform" value="universal" checked /><span><strong>Universal</strong><em>Flux · DALL·E 3</em></span></label></div>
+                <div class="col-6 col-lg-3"><label class="pf-radio-card"><input type="radio" name="platform" value="midjourney" /><span><strong>Midjourney</strong><em>--ar · --stylize</em></span></label></div>
+                <div class="col-6 col-lg-3"><label class="pf-radio-card"><input type="radio" name="platform" value="sd" /><span><strong>Stable Diffusion</strong><em>weights + negative</em></span></label></div>
+                <div class="col-6 col-lg-3"><label class="pf-radio-card pf-gpt"><input type="radio" name="platform" value="chatgpt" /><span><strong>ChatGPT ✦</strong><em>302 short codes</em></span></label></div>
+              </div>
+              <span class="form-label d-block">Aspect ratio</span>
+              <div class="pf-pills mb-3" data-group="aspect"></div>
+              <label class="form-label" for="negativeInput">Negative prompt (things to exclude)</label>
+              <textarea id="negativeInput" class="form-control pf-mono" rows="2" spellcheck="false" placeholder="blurry, deformed hands, watermark, text, extra fingers"></textarea>
+              <p class="form-text mb-0" id="negativeHint"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="col-12 col-xl-3 order-3 order-xl-3">
+      <aside class="card pf-card pf-output" id="outputPanel" aria-labelledby="outTitle">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 id="outTitle" class="h6 mb-0 fw-bold">Generated Prompt</h2>
+            <button class="btn-close d-xl-none" id="closeSheet" aria-label="Close output panel"></button>
+          </div>
+          <div class="d-grid gap-2 mb-3">
+            <button class="btn btn-primary fw-semibold" id="generateBtn">Generate Prompt</button>
+            <div class="row g-2">
+              <div class="col-6 d-grid"><button class="btn btn-outline-secondary btn-sm" id="randomBtn">🎲 Surprise Me</button></div>
+              <div class="col-6 d-grid"><button class="btn btn-outline-secondary btn-sm" id="variationBtn">Variation</button></div>
+            </div>
+            <button class="btn btn-link btn-sm text-secondary text-decoration-none" id="resetBtn">Reset All</button>
+          </div>
+          <label class="form-label small text-secondary" for="positiveOutput">Positive prompt</label>
+          <textarea id="positiveOutput" class="form-control pf-mono pf-output-text" spellcheck="false" placeholder="Your generated prompt will appear here…" aria-label="Positive prompt"></textarea>
+          <div class="d-flex justify-content-between small text-secondary mt-1 mb-3">
+            <span id="charCount">0 characters</span><span id="wordCount">0 words</span>
+          </div>
+          <div id="negativeWrap" class="mb-3">
+            <label class="form-label small text-secondary" for="negativeOutput">Negative prompt</label>
+            <textarea id="negativeOutput" class="form-control pf-mono" rows="3" spellcheck="false" placeholder="blurry, deformed hands, watermark, text"></textarea>
+            <p class="form-text mb-0" id="negativeHintOut"></p>
+          </div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-success fw-semibold" id="copyBtn">Copy Prompt</button>
+            <div class="row g-2">
+              <div class="col-6 d-grid"><button class="btn btn-outline-warning btn-sm" id="favBtn">★ Favorite</button></div>
+              <div class="col-6 d-grid"><button class="btn btn-outline-info btn-sm" id="tplSaveBtn">＋ Template</button></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div class="offcanvas offcanvas-end pf-drawer" tabindex="-1" id="drawer" aria-labelledby="drawerTitle">
+  <div class="offcanvas-header border-bottom" style="border-color:var(--pf-border)!important">
+    <h2 class="offcanvas-title h6 fw-bold mb-0" id="drawerTitle">Saved &amp; History</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="px-3 pt-3">
+    <div class="btn-group w-100" role="group">
+      <input type="radio" class="btn-check" name="dtab" id="dtabHistory" value="history" checked /><label class="btn btn-sm btn-outline-secondary" for="dtabHistory">History</label>
+      <input type="radio" class="btn-check" name="dtab" id="dtabFav" value="favorites" /><label class="btn btn-sm btn-outline-secondary" for="dtabFav">Favorites</label>
+      <input type="radio" class="btn-check" name="dtab" id="dtabCustom" value="custom" /><label class="btn btn-sm btn-outline-secondary" for="dtabCustom">Templates</label>
+    </div>
+  </div>
+  <div class="offcanvas-body" id="drawerBody"></div>
+  <div class="border-top p-3 d-flex gap-2" style="border-color:var(--pf-border)!important">
+    <button class="btn btn-outline-secondary btn-sm flex-fill" id="exportBtn">⭳ Export JSON</button>
+    <button class="btn btn-outline-secondary btn-sm flex-fill" id="importBtn">⭱ Import JSON</button>
+    <input type="file" id="importFile" accept="application/json" hidden />
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="nameModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--pf-surface);color:var(--pf-text);border-color:var(--pf-border)">
+      <div class="modal-header" style="border-color:var(--pf-border)">
+        <h5 class="modal-title h6" id="nameModalTitle">Save preset</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="nameModalInput">Preset name</label>
+        <input class="form-control" id="nameModalInput" placeholder="e.g. My lookbook recipe" />
+      </div>
+      <div class="modal-footer" style="border-color:var(--pf-border)">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="nameModalSave">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="fab" id="outputFab" aria-controls="outputPanel">View Prompt ↑</button>
+<div class="toast-container position-fixed p-3 pf-toast-wrap">
+  <div class="toast align-items-center border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="toastBody">Copied!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ===================== DATA ===================== -->
+<script>
+(function () {
+  'use strict';
+
+  var ANGLES = ['Eye-Level','Low Angle (Hero Shot)','High Angle','Bird’s-Eye View / Top-Down Flat Lay','Dutch Angle','Over-the-Shoulder','Close-Up / Macro','Extreme Close-Up','Medium Shot','Full-Body Shot','Wide-Angle Establishing Shot','Fisheye Lens'];
+  var LIGHTING = ['Golden Hour','Studio Softbox','Dramatic Rim Lighting','Neon Cyberpunk Glow','Natural Window Light','Moody Chiaroscuro','Volumetric God Rays','Overcast Diffused','Bioluminescent','Candlelight'];
+  var MOODS = ['Vibrant & Saturated','Moody & Desaturated','Pastel & Dreamy','Monochrome / B&W','Warm Earth Tones','Cool Cyberpunk Blues & Pinks','Cinematic Teal & Orange'];
+  var ASPECTS = ['1:1 (Square)','16:9 (Widescreen)','9:16 (Vertical/Reels)','4:3','3:2','21:9 (Ultrawide)'];
+  var SWATCHES = [
+    {name:'Pure White',hex:'#FFFFFF'},{name:'Matte Black',hex:'#0A0A0A'},{name:'Chroma Green',hex:'#00FF00'},
+    {name:'Pastel Pink',hex:'#FADADD'},{name:'Navy',hex:'#0F172A'},{name:'Warm Beige',hex:'#F5F5DC'},
+    {name:'Sky Blue',hex:'#87CEEB'},{name:'Coral',hex:'#FF7F50'},{name:'Lavender',hex:'#E6E6FA'},
+    {name:'Forest',hex:'#228B22'},{name:'Mustard',hex:'#FFDB58'},{name:'Charcoal',hex:'#36454F'}
+  ];
+  var DEFAULT_ACTIONS = ['looking toward the camera','caught mid-motion','in a relaxed stance','with a calm expression','in a dynamic pose'];
+  var DEFAULT_NEGATIVES = ['blurry, deformed hands, watermark, text, extra fingers','low quality, jpeg artifacts, oversaturated','distorted proportions, bad anatomy, duplicate elements','harsh shadows, blown highlights, noise','cluttered composition, busy background, cropped subject'];
+  var DEFAULT_EDIT_TYPES = ['Background Replacement','Style Transfer','Upscale/Restore','Lighting/Color Grading','Add/Remove Element'];
+
+  var CATEGORIES = [
+    {key:'portrait',name:'Photorealistic Portraits & Headshots',short:'Portraits',mode:'t2i',
+     subjects:['A weathered fisherman with a salt-and-pepper beard','A young ballerina in a rehearsal studio','An elderly woman with silver hair and laugh lines','A tattooed barista in a sunlit café','A firefighter with soot on his cheeks','A newborn baby sleeping in a knitted blanket','A corporate CEO in a sharp navy suit','A street musician with a worn guitar','A female astronaut in a sleek pressure suit','A Himalayan sherpa at high altitude','A flamenco dancer mid-pose','A teenage skateboarder with a bruised knee','A jazz trumpeter in a dim club','A farmer holding a basket of apples','A surgeon in scrubs, exhausted after a shift','A bride with a delicate lace veil','A boxer with taped hands and a split lip','A librarian with round glasses and a cardigan','A marathon runner crossing the finish line','A bearded lumberjack in a plaid shirt'],
+     actions:['looking directly at the camera','caught mid-laugh','with a calm, contemplative expression','in a relaxed three-quarter turn','with intense eye contact'],
+     styles:['Photorealistic','Studio Photography','Cinematic Film Still','Editorial Fashion Photography','85mm Portrait Photography'],
+     backgrounds:['Solid Studio Backdrop','Minimalist Modern Living Room','Misty Pine Forest','Warm beige studio seamless','Blurred bokeh city lights'],
+     negatives:['blurry, deformed hands, watermark, text, extra fingers','plastic skin, over-smoothed, airbrushed, low quality','bad anatomy, distorted face, cross-eyed, asymmetric eyes','harsh flash, blown highlights, noise, jpeg artifacts','cluttered background, busy composition, cropped head']},
+    {key:'product',name:'Product Photography & E-Commerce',short:'Product',mode:'t2i',
+     subjects:['A minimalist ceramic coffee mug','A luxury stainless steel wristwatch','A pair of white leather sneakers','A glass perfume bottle with amber liquid','A matte black wireless headphone','A hand-thrown stoneware vase','A leather-bound journal with a brass pen','A bottle of artisanal cold brew coffee','A compact mirrorless camera','A scented soy candle in a frosted jar','A pair of gold hoop earrings','A bamboo cutting board set','A stainless steel water bottle','A pair of polarized aviator sunglasses','A tube of matte lipstick','A mechanical keyboard with cream keycaps','A silk necktie neatly folded','A ceramic pour-over coffee dripper','A leather backpack with brass hardware','A tin of loose-leaf Earl Grey tea'],
+     styles:['Studio Photography','Photorealistic','Commercial product photography','Minimalist Vector','Cinematic Film Still'],
+     backgrounds:['Solid Studio Backdrop','Luxury Marble Tabletop','Transparent/Isolated White','Abstract Gradient','Warm beige seamless'],
+     negatives:['blurry, distorted product, watermark, text, logo artifacts','harsh reflections, dust, scratches, fingerprints','cluttered background, distracting shadows, low resolution','overexposed, color cast, noise, jpeg artifacts','deformed shape, melted edges, duplicate objects']},
+    {key:'cinematic',name:'Cinematic Scenes & Film Stills',short:'Cinematic',mode:'t2i',
+     subjects:['A lone detective on a rain-soaked street','Two strangers sharing an umbrella','A getaway car speeding through a tunnel','A rooftop chase under a full moon','A soldier resting in a bombed-out church','A woman staring out of a train window','A duel at dawn in an empty square','A crowded 1920s speakeasy','A child watching a rocket launch','A chase across a flooded rice terrace','A standoff in a dusty desert town','A candlelit interrogation room','A broken robot in a wheat field','A couple dancing in an empty ballroom','A smuggler loading cargo at midnight','A lone climber on a snow ridge','A picnic interrupted by rain','A courier running through a night market','A vigil at a roadside shrine','A family portrait on a stormy porch'],
+     actions:['frozen mid-action','in a tense standoff','captured in a wide establishing beat','with dramatic silhouette','in a quiet moment of reflection'],
+     styles:['Cinematic Film Still','Photorealistic','Anamorphic 35mm film look','Moody neo-noir cinematography','IMAX 70mm film still'],
+     backgrounds:['Cyberpunk Neon Street','Rain-slicked alley','Dusty desert town','Misty Pine Forest','Outer Space / Nebula'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','flat lighting, video look, soap-opera effect','over-saturated, plastic skin, bad anatomy','noise, grain overload, jpeg artifacts, low resolution','modern clothing, anachronisms, cluttered frame']},
+    {key:'anime',name:'Anime, Manga & 2D Illustration',short:'Anime',mode:'t2i',
+     subjects:['A katana-wielding samurai girl','A magical girl transforming mid-spell','A mecha pilot in a cockpit','A wandering swordsman at a torii gate','A cat-eared barista in a cozy café','A sky pirate on an airship deck','A shrine maiden with a paper charm','A student running with toast in mouth','A fox spirit in a moonlit bamboo grove','A cyber-ninja on a neon rooftop','A witch brewing a glowing potion','A knight with a floating shield','A detective with a magnifying glass','A chef flipping a giant omelette','A ghost girl by a vending machine','A mecha repair girl with a wrench','A ronin resting under a maple tree','A mermaid on a coral throne','A courier sprinting across rooftops','A summoner with floating cards'],
+     styles:['Anime/Manga','Digital Illustration','Studio Ghibli-inspired watercolor','Modern cel-shaded anime','90s retro anime screencap'],
+     backgrounds:['Misty Pine Forest','Cyberpunk Neon Street','Abstract Gradient','Sunlit Beach','Traditional Japanese garden'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','3d render, photorealistic, uncanny, low quality','bad anatomy, extra limbs, asymmetric eyes','messy lineart, muddy colors, jpeg artifacts','western cartoon style, off-model, inconsistent proportions']},
+    {key:'3d',name:'3D Renders, Isometric & Pixar/Clay Style',short:'3D & Clay',mode:'t2i',
+     subjects:['A tiny isometric coffee shop diorama','A clay-style smiling astronaut','A low-poly fox in a snowy forest','A chubby Pixar-style dragon','An isometric suburban house block','A claymation chef with a giant whisk','A 3D render of a floating island','A cute robot holding a balloon','An isometric library with tiny readers','A clay-style mushroom village','A low-poly racing car on a track','A 3D gummy bear on a plate','An isometric train station at dusk','A Pixar-style old fisherman','A 3D render of a stylized cactus','A clay penguin on an ice floe','An isometric campsite with a campfire','A 3D octopus holding teacups','A low-poly desert canyon scene','A cute clay robot gardener'],
+     styles:['3D Octane Render','Pixar-style 3D animation','Claymation / stop-motion look','Isometric low-poly render','Soft matte clay render'],
+     backgrounds:['Abstract Gradient','Pastel seamless studio','Solid Studio Backdrop','Miniature diorama base','Soft bokeh studio'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','photorealistic, uncanny valley, gritty textures','bad topology, broken geometry, floating parts','harsh shadows, noise, jpeg artifacts','flat lighting, muddy colors, low resolution']},
+    {key:'arch',name:'Architecture & Interior Design',short:'Architecture',mode:'t2i',
+     subjects:['A brutalist concrete villa at dusk','A Scandinavian living room with a fireplace','A Japanese minimalist tea house','A glass-walled cliffside home','A cozy attic reading nook','A mid-century modern kitchen','A rooftop infinity pool at sunset','A converted industrial loft','A Moroccan riad courtyard','A treehouse cabin in the pines','A marble bathroom with brass fixtures','A biophilic office lobby','A desert adobe retreat','A Victorian library with a spiral stair','A minimalist bedroom with linen sheets','A concrete chapel with a skylight','A canal-side Amsterdam townhouse','A modern art gallery atrium','A tree-lined suburban porch','A hidden speakeasy bar interior'],
+     styles:['Architectural photography','Photorealistic','Cinematic Film Still','Minimalist Vector','3D Octane Render'],
+     backgrounds:['Minimalist Modern Living Room','Luxury Marble Tabletop','Abstract Gradient','Sunlit Beach','Misty Pine Forest'],
+     negatives:['blurry, watermark, text, distorted perspective, warped lines','bad anatomy, floating furniture, impossible geometry','low quality, jpeg artifacts, noise, overexposed','cluttered space, messy cables, distracting objects','harsh flash, color cast, flat lighting']},
+    {key:'fantasy',name:'Fantasy, Sci-Fi & Concept Art',short:'Fantasy & Sci-Fi',mode:'t2i',
+     subjects:['A dragon perched on a ruined tower','A starship entering a nebula','An elven city built into a cliff','A cyberpunk street surgeon','A giant turtle carrying a city','A knight facing a crystal giant','A Mars colony at dawn','A floating monastery above clouds','A post-apocalyptic overgrown mall','A time traveler in a brass machine','A deep-sea leviathan with lanterns','A wizard’s tower in a storm','A terraformed alien savanna','A sky whale migration','A cursed forest with glowing eyes','A mech standing in a flooded city','A phoenix reborn from embers','A space station orbiting a gas giant','A steampunk airship armada','A fae market under a full moon'],
+     styles:['Concept Art','Digital Illustration','Unreal Engine 5','Oil Painting','Cinematic Film Still'],
+     backgrounds:['Outer Space / Nebula','Misty Pine Forest','Abstract Gradient','Cyberpunk Neon Street','Sunlit Beach'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','bad anatomy, deformed creatures, floating limbs','low quality, muddy colors, jpeg artifacts','cluttered composition, unreadable silhouettes','flat lighting, overexposed, noisy']},
+    {key:'logos',name:'Logos, Icons & Vector Graphics',short:'Logos & Icons',mode:'t2i',
+     subjects:['A minimalist mountain peak logo','A circular coffee bean emblem','A bold geometric fox mark','A line-art compass icon','A monogram laurel wreath badge','A flat rocket ship icon','A hand-drawn coffee cup icon','A shield crest with a lightning bolt','A leaf-and-sun eco logo','A vintage barbershop badge','A hexagon tech startup mark','A cute mascot owl icon','A wave-and-sun surf brand logo','A paper-plane mail icon','A diamond-and-letter monogram','A flat shopping bag icon','A bicycle wheel badge','A flame-and-droplet energy logo','A star-and-crescent emblem','A stacked-books library icon'],
+     styles:['Minimalist Vector','Flat vector design','Line-art iconography','Vintage badge illustration','Geometric brand mark'],
+     backgrounds:['Transparent/Isolated White','Solid Studio Backdrop','Abstract Gradient','Warm beige seamless','Pure white logo grid'],
+     negatives:['blurry, watermark, text, deformed hands, extra fingers','photorealistic, 3d render, gritty texture','gradient mesh, drop shadow, bevel, emboss','complex detail, noisy background, low resolution','misspelled text, crooked lines, asymmetric shapes']},
+    {key:'food',name:'Food & Culinary Photography',short:'Food',mode:'t2i',
+     subjects:['A stack of fluffy buttermilk pancakes','A bowl of ramen with a soft egg','A wood-fired margherita pizza','A dripping cheeseburger','A matcha latte with latte art','A rustic sourdough loaf','A platter of sushi and sashimi','A slice of New York cheesecake','A bowl of vibrant acai','A sizzling cast-iron steak','A basket of golden croissants','A scoop of pistachio gelato','A bowl of spicy pho','A plate of hand-rolled pasta','A fresh fruit tart with glaze','A cup of pour-over coffee','A tray of colorful macarons','A grilled halloumi salad','A warm cinnamon roll with icing','A bowl of street-style tacos'],
+     styles:['Food photography','Studio Photography','Photorealistic','Editorial food styling','Moody dark-and-moody food shot'],
+     backgrounds:['Luxury Marble Tabletop','Warm beige seamless','Solid Studio Backdrop','Rustic wooden table','Abstract Gradient'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','unappetizing, plastic food, wax look, low quality','messy plating, cluttered background, harsh shadows','overexposed, color cast, noise, jpeg artifacts','bad anatomy, floating utensils, duplicate objects']},
+    {key:'edit',name:'Image Editing & Photo Restoration Presets',short:'Editing',mode:'i2i',
+     subjects:['A faded family portrait from the 1950s','A torn wedding photograph','A scratched black-and-white landscape','A blurry candid party photo','A sepia-toned grandfather portrait','A damaged tin-type photograph','A washed-out vacation snapshot','A creased school class photo','A grainy 1970s family dinner','A water-stained polaroid','A low-resolution product photo','A dimly lit portrait needing relight','A cluttered desk photo needing cleanup','A product shot with a messy background','A flat outdoor portrait needing depth','A photo with an unwanted photobomber','A crooked horizon landscape','A dull sky that needs a sunset','A photo with harsh shadows to soften','A modern portrait to stylize as oil paint'],
+     editTypes:['Upscale/Restore','Lighting/Color Grading','Style Transfer','Add/Remove Element','Background Replacement'],
+     styles:['Photorealistic','Oil Painting','Cinematic Film Still','Studio Photography','Watercolor'],
+     backgrounds:['Solid Studio Backdrop','Sunlit Beach','Minimalist Modern Living Room','Abstract Gradient','Misty Pine Forest'],
+     negatives:['blurry, watermark, text, extra fingers, deformed hands','altered facial features, changed identity, warped face','over-smoothed, plastic skin, lost detail, low quality','color banding, noise, jpeg artifacts, blown highlights','duplicate objects, ghosting, mismatched lighting']}
+  ];
+
+  var templates = [];
+  CATEGORIES.forEach(function (cat, ci) {
+    var isI2I = cat.mode === 'i2i';
+    var actions = cat.actions || DEFAULT_ACTIONS;
+    var negatives = cat.negatives || DEFAULT_NEGATIVES;
+    var editTypes = cat.editTypes || DEFAULT_EDIT_TYPES;
+    cat.subjects.forEach(function (subject, i) {
+      templates.push({
+        id: cat.key + '-' + (i + 1), category: cat.name, key: cat.key, mode: cat.mode,
+        title: subject, subject: isI2I ? '' : subject,
+        action: isI2I ? '' : actions[i % actions.length],
+        instruction: isI2I ? subject : '',
+        editType: isI2I ? editTypes[i % editTypes.length] : '',
+        style: cat.styles[i % cat.styles.length],
+        angle: ANGLES[(i + ci * 3) % ANGLES.length],
+        background: cat.backgrounds[i % cat.backgrounds.length],
+        hexColor: SWATCHES[i % SWATCHES.length].hex,
+        lighting: LIGHTING[(i * 3 + ci) % LIGHTING.length],
+        mood: MOODS[(i + ci * 2) % MOODS.length],
+        quality: [], aspectRatio: ASPECTS[(i + ci) % ASPECTS.length],
+        negativePrompt: negatives[i % negatives.length]
+      });
+    });
+  });
+
+  /* ===================== FASHION DATA ===================== */
+  var FGARMENTS = [
+    {key:'topwear',name:'Topwear',items:['a fitted white t-shirt','an oversized poplin shirt','a silk blouse','a cropped ribbed tank','a cashmere sweater','a hooded sweatshirt','a tailored blazer','a quilted gilet','a chunky knit cardigan','a seamless bodysuit','a cropped denim jacket','a sleeveless turtleneck']},
+    {key:'bottomwear',name:'Bottomwear',items:['slim straight-leg jeans','pleated wide-leg trousers','tailored chinos','a satin midi skirt','a denim mini skirt','linen shorts','high-waist leggings','relaxed joggers','culotte trousers','a leather pencil skirt','a pleated tennis skirt','cargo trousers']},
+    {key:'dresses',name:'Dresses',items:['a bias-cut slip dress','a floor-length maxi dress','a tailored midi dress','a strapless cocktail dress','a draped evening gown','a cotton sundress','a wrap dress','a shift dress','a fitted knit dress','a belted shirt dress','a tiered prairie dress','a halter column gown']},
+    {key:'outerwear',name:'Outerwear',items:['a classic trench coat','a cropped puffer jacket','a moto leather jacket','a denim trucker jacket','a double-breasted wool coat','a hooded parka','a tailored overcoat','a shearling aviator jacket','a cape coat','a quilted liner jacket','a corduroy chore coat','a longline teddy coat']},
+    {key:'underwear',name:'Underwear & Lingerie (Catalog)',items:['a cotton bralette and matching brief set','a seamless brief','a high-waist boyshort','a lace-trim bodysuit','a satin chemise','a bias-cut slip','a soft-cup bralette','a camisole and short set','a smooth contour set','a delicate lace set','a cotton full-coverage set','a seamless thong and bralette set']},
+    {key:'nightwear',name:'Nightwear & Loungewear',items:['a cotton pajama set','a long nightshirt','a satin robe','a sleep chemise','a ribbed lounge set','a waffle-knit robe','a silk pajama set','a lounge jumpsuit','a soft jersey nightdress','a quilted bed jacket','a modal sleep set','a relaxed linen pyjama set']},
+    {key:'swimwear',name:'Swimwear',items:['a one-piece swimsuit','a high-waist bikini set','a triangle bikini','swim trunks','a rash guard','a swim cover-up','a sport one-piece','a bandeau set','a resort kaftan','a poolside shirt dress','a belted swimsuit','a crochet cover-up']},
+    {key:'activewear',name:'Activewear',items:['a compressive legging','a high-support sports bra','a track jacket','running shorts','a matching yoga set','a seamless tank','a windbreaker','a training tee','a tennis skirt','a performance hoodie','a cropped puffer vest','a quarter-zip pullover']},
+    {key:'accessories',name:'Footwear & Accessories',items:['a pair of white leather sneakers','strappy heeled sandals','ankle boots','flat leather slides','a structured leather handbag','a woven tote','a slim leather belt','oversized sunglasses','a gold pendant necklace','a wide-brim straw hat','a silk scarf','a minimal wristwatch','a chunky chain bracelet','a quilted crossbody bag']}
+  ];
+
+  var FPOSE_GROUPS = [
+    {key:'compcard',name:'Agency Comp Card',items:['straight-on comp card pose','quarter-turn comp card pose','half-profile comp card pose','full-profile comp card pose','chin slightly down, eyes to camera','chin lifted, confident gaze','relaxed shoulders, hands at sides','hands softly clasped at the waist','one hand on hip, weight on the back foot','weight shift with a soft knee bend']},
+    {key:'editorial',name:'Editorial',items:['contrapposto with weight on one hip','S-curve silhouette','over-the-shoulder glance','seated editorial recline','leaning against a wall','hands raking through the hair','mid-stride with fabric in motion','looking away from camera','arms crossed, chin up','one arm raised, sculptural line','reclining on a chaise','crouched with elbows on knees','back arched, head tilted','hands framing the collarbone','turning mid-motion, fabric flaring','seated on steps, elbows back','lying on the floor, camera overhead','standing against a doorframe','hair flip with motion blur','profile against a strong shadow line']},
+    {key:'runway',name:'Runway & Walk',items:['runway stride','runway walk with coat flare','pause at the end of the runway','hands-on-hips runway walk','walking toward camera, direct gaze','slow walk with strong arm swing','turning at the runway corner','group finale walk']},
+    {key:'catalog',name:'Catalog & E-Commerce',items:['front view, standing straight','back view, garment detail visible','side view, silhouette clear','three-quarter view','walking toward camera','arms relaxed at sides','hands in pockets','seated on a stool','one hand holding a garment edge','garment detail close-up','shoe detail crop','accessory held up for display','two-shot front and back composite','flat-lay of the full outfit']},
+    {key:'beauty',name:'Beauty & Close-Up',items:['beauty bust, chin down','hand framing the face','looking over the shoulder','profile with a strong jaw line','lips slightly parted','hair pulled back, clean beauty','eyes closed, serene','water on the skin, fresh beauty']},
+    {key:'motion',name:'Motion & Active',items:['dynamic lunge','mid-jump','stretch pose','running stride','spinning with fabric motion','jumping off a low ledge','dance-inspired movement']},
+    {key:'resort',name:'Swim & Resort',items:['barefoot beach stroll','seated on the sand','shade under a palm','standing in shallow water','adjusting a cover-up','poolside recline','walking the shoreline','sun hat held against the light']},
+    {key:'lingeriecatalog',name:'Lingerie & Nightwear (Catalog)',items:['catalog front view, relaxed posture','three-quarter turn, catalog framing','seated at the edge of a bed, catalog styling','robe worn over a chemise, catalog styling','lounge recline on a sofa, catalog styling','seated cross-legged on a bed, catalog framing','standing with a robe open over a matching set, catalog styling']}
+  ];
+
+  var FABRICS = ['cotton poplin','washed linen','silk charmeuse','satin','chiffon','velvet','raw denim','supple leather','merino wool','cashmere knit','ribbed jersey','mesh','corded lace','technical nylon','sheer organza','sequin','corduroy','terry cotton'];
+  var FMODEL_LOOKS = ['editorial female model','editorial male model','androgynous model','curvy model','plus-size model','petite model','tall runway model','mature model','non-binary model','twin casting pair'];
+  var FMODEL_AGES = ['in their 20s','in their 30s','in their 40s','in their 50s','in their 60s','in their 70s'];
+  var FSKIN_TONES = ['fair','light olive','golden tan','warm brown','deep brown','rich ebony','freckled'];
+  var FHAIR = ['a sleek bob','long waves','natural curls','braids','a high ponytail','a pixie cut','a buzz cut','straight long hair','a shoulder-length lob','a slicked-back bun','an afro'];
+  var FFRAMING = ['full body','three-quarter','mid-shot','bust','close-up','detail crop','wide environmental'];
+  var FCAMPAIGNS = ['E-commerce catalog photograph','Lookbook photograph','Editorial fashion spread','Brand campaign hero image','Street style photograph','Runway backstage photograph','Social media campaign image','Beauty campaign image'];
+  var FSETS = ['a seamless studio cyclorama','a white studio with a plinth','a raw concrete loft','a luxury hotel suite','a marble hotel lobby','a rooftop at dusk','desert dunes','a city street','a botanical garden','a poolside terrace','a backstage runway corridor','a styled bedroom set'];
+  var FLIGHTING = ['high-key studio lighting','beauty dish key light','butterfly lighting','clamshell lighting','softbox key with fill','dramatic side lighting','golden hour','natural window light','editorial low-key lighting','runway lighting','overcast diffused light','neon accent lighting'];
+  var FMOODS = ['quiet luxury','editorial cool','summery and airy','night-out glamour','muted neutrals','high-contrast monochrome','warm earth tones','pastel and soft'];
+  var FQUALITY = ['hyper-detailed fabric texture','sharp focus','true-to-colour','8k resolution','editorial retouching','magazine-grade','commercial finish'];
+  var FCOLORS = [{name:'Ivory',hex:'#F5F0E6'},{name:'Black',hex:'#0A0A0A'},{name:'Camel',hex:'#C19A6B'},{name:'Burgundy',hex:'#6D1A36'},{name:'Forest',hex:'#1F3D2B'},{name:'Navy',hex:'#0F172A'},{name:'Powder Blue',hex:'#A9C7E8'},{name:'Blush',hex:'#F2D5D5'},{name:'Chocolate',hex:'#4B2E2B'},{name:'Olive',hex:'#6B7A3A'},{name:'Silver',hex:'#C0C0C0'},{name:'Coral',hex:'#FF7F50'}];
+
+  /* fashion templates: 9 groups × 7 = 63 */
+  var FTEMPLATES = [];
+  FGARMENTS.forEach(function (g, gi) {
+    g.items.slice(0, 7).forEach(function (item, i) {
+      var pg = FPOSE_GROUPS[(gi + i) % FPOSE_GROUPS.length];
+      var pose = pg.items[i % pg.items.length];
+      var camp = FCAMPAIGNS[(gi + i) % FCAMPAIGNS.length];
+      var label = item.replace(/^a pair of /, '').replace(/^a /, '').replace(/^an /, '');
+      label = label.charAt(0).toUpperCase() + label.slice(1);
+      FTEMPLATES.push({
+        id: 'fashion-' + g.key + '-' + (i + 1),
+        category: 'Fashion & Modeling', key: 'fashion', mode: 'fashion',
+        title: label + ' — ' + camp.replace(/ photograph$| image$/,''),
+        garmentGroup: g.key, garmentItem: item, garmentDetail: '',
+        fabric: FABRICS[(gi * 3 + i) % FABRICS.length],
+        colorHex: FCOLORS[(gi + i) % FCOLORS.length].hex, colorHexOn: false,
+        modelLook: FMODEL_LOOKS[(gi + i) % FMODEL_LOOKS.length],
+        modelAge: FMODEL_AGES[(gi + i) % FMODEL_AGES.length],
+        skinTone: FSKIN_TONES[(gi * 2 + i) % FSKIN_TONES.length],
+        hair: FHAIR[(gi + i * 2) % FHAIR.length],
+        poseGroup: pg.key, poseItem: pose,
+        framing: FFRAMING[(gi + i) % FFRAMING.length],
+        fAngle: ANGLES[(gi + i) % ANGLES.length],
+        fLens: ['85mm Portrait','50mm Prime','35mm Street','200mm Telephoto'][(gi + i) % 4],
+        campaignType: camp,
+        fSet: FSETS[(gi + i) % FSETS.length],
+        fLighting: FLIGHTING[(gi + i) % FLIGHTING.length],
+        fMood: FMOODS[(gi + i) % FMOODS.length],
+        fQuality: [FQUALITY[(gi + i) % FQUALITY.length]],
+        aspect: ASPECTS[(gi + i) % ASPECTS.length],
+        negativePrompt: 'extra fingers, deformed hands, distorted garment, warped fabric, mannequin look, plastic skin, watermark, text, logo artifacts'
+      });
+    });
+  });
+
+  /* ===================== ChatGPT codes (compressed) ===================== */
+  var GPT_RAW = [
+    ['From My Videos', '/headshot|A professional LinkedIn-ready headshot from your selfie;/productexplosion|Your product in 3D with every part expanded outward;/adcreative|A full advertisement built around your product;/ugc|A high-quality UGC video of your product (video);/productspin|A dynamic 360 spin video of your product (video);/animated|Animates your product into a cool visual (video);/3dbillboard|An ultra-realistic outdoor billboard with your product on it;/metaads|Incredible ad art for your social media;/showcase|Turns your product photo into a professional shoot;/360view|Your product photo as a full spin-around shot;/lifestyleshot|Drops your product into real life, no photoshoot needed;/ghostwalk|Ghost-like trails of you walking through the photo;/paparazzieditorial|A photo that looks like the paparazzi shot you;/anime|A full anime version of your picture;/wormseyewide|A crazy wide fisheye shot from down low;/firefade|A cool fire fade effect over your photo;/crowdmotionblur|Adds a crowd around you in a cool motion blur;/nighttimeflash|Turns day into night with a camera-flash look;/backangleview|Turns you around so you are walking away from the camera;/blurmotionview|Blurs the background so you are the sharp subject;/goldenhour|Relights your whole photo like it was taken at sunset;/restore|Repairs every crack and faded spot on an old photo;/haircut|Try any haircut on your actual face;/remove|Erases anything or anyone and rebuilds the background;/miniature|Turns your house into a tiny handcrafted diorama;/carwrap|Your car in any color or wrap before you spend a dollar;/repaint|Your walls in any color before you buy the paint;/glasses|Try on completely different glasses from a selfie;/furnish|Any couch or table sitting in your actual room;/tvsize|Exactly how big that TV looks on your wall;/landscape|Your front yard completely redone;/blueprint|Redraws anything as a detailed architect blueprint;/anatomy|A textbook-style anatomy breakdown of any image;/impossibleangle|Reshoots your photo from an angle no camera could hit;/xray|Shows the inside of anything, like an airport scanner;/microscopicview|Zooms into any object like it is under a lab microscope;/explodedview|Splits any product into floating parts, like a diagram;/colorenhance|Brings a faded or black and white photo back to full color;/interiormakeover|Gives any room a full designer makeover;/surreal|Turns any photo into a dream version of itself;/cutaway|Slices anything in half to show the layers inside;/lego|Rebuilds anything as an official-looking Lego set;/timemachine|Your photo as if it was taken in 1890, 1950 and 1980;/hologram|Projects anything as a glowing sci-fi hologram;/pethuman|Shows what your dog would look like as a person;/statue|Carves you into a marble statue;/logo|A professional logo from a photo or even a rough sketch;/unblur|Takes any blurry photo and makes it sharp;/openeyes|Fixes the one person who blinked in the group photo;/tattoo|See a tattoo on your actual arm before you get it;/giant|You, 300 feet tall, standing over your own city;/droneshot|An aerial drone shot of your house;/magazinecover|You or your product on a full magazine cover;/thumbnail|A YouTube thumbnail that actually gets clicked;/passportphoto|A perfect passport photo without leaving your house;/droneview|An overhead drone shot of you;/camerashake|A blurry, late-night flash snapshot look;/fisheye|A crazy wide-angle fisheye effect;/ghosttrail|Ghost-like trails of you moving through the scene (video);/floatingfall|You falling backward with objects floating around you;/bullettime|Freezes you while the camera spins around you (video);/nightsky|Puts you under a star-filled night sky'],
+    ['Headshots & Portraits', '/corporateheadshot|Studio headshot on a neutral grey, suit and tie;/casualheadshot|Relaxed headshot with soft natural window light;/graduationportrait|Cap and gown portrait with a campus backdrop;/founderportrait|Editorial founder portrait for a press feature;/actorheadshot|Casting-style headshot with clean eye contact;/teamphoto|A matching headshot style for your whole team;/doctorportrait|White coat clinic portrait, calm and trustworthy;/bwportrait|Timeless black and white portrait, film grain;/realtorheadshot|Realtor headshot with a bright home behind you;/fitnessportrait|Gym portrait with dramatic side lighting;/speakerphoto|You on a conference stage, spotlight and crowd;/podcastportrait|Mic-in-frame portrait for your show cover;/authorphoto|Book-jacket author portrait, thoughtful and warm;/vintageportrait|You shot in a 1970s film photo style;/datingprofile|A flattering, natural profile photo that looks real;/outfitswap|Same headshot, five different outfits to pick from'],
+    ['Fun & Personal', '/actionfigure|You as a boxed collectible action figure;/superhero|You as an original superhero with a suit;/movieposter|You on a blockbuster movie poster;/babyphoto|A newborn announcement photo card;/weddinginvite|A designed wedding invitation;/tradingcard|A trading card of you with stats;/holidaycard|Family holiday card with your photo;/petportrait|Your pet painted as royalty;/caricature|A friendly exaggerated caricature of you;/ageprogression|You at 20, 40, 60, and 80;/dreamcar|You next to any car in any location;/fantasyme|You as a fantasy character in full costume;/snowglobe|Shrinks any scene into a snow globe on a shelf;/thermal|A heat-vision version of any photo'],
+    ['Product Photography', '/productshot|Clean studio product photo on seamless white;/ghostmannequin|Ecommerce ghost-mannequin shot of clothing;/handheld|Your product held in a hand for scale;/heroimage|Big website hero shot with room for a headline;/naturebackdrop|Product placed in a forest, beach or desert scene;/flatlay|Top-down flat lay with complementary props;/podiumshot|Product on a stone podium with rim lighting;/floatingproduct|Product floating mid-air with soft shadows;/glassreflection|Product on glass with a mirror-clean reflection;/splashshot|Product frozen in a water or liquid splash;/backgroundswap|Same product photo, new background, same light;/macroshot|Extreme close-up on texture and material;/catalogset|A matching set of catalog images for your whole line;/luxuryshot|Editorial luxury look: marble, gold, soft light;/beforeafterproduct|Before and after panel showing the result;/colorways|Your product rendered in six color options;/seasonalshot|Your product styled for Christmas, summer, or fall;/onmodel|Your apparel product worn by a realistic model;/amazonready|Amazon-compliant main image, white background, filled frame;/vendingmachine|Your product for sale in a Japanese vending machine'],
+    ['Product Breakdowns & 3D', '/clayrender|Grey clay 3D render to show the pure form;/partslist|Every part laid out neatly like an assembly kit;/wireframerender|3D wireframe mesh view of your product;/materialswap|Your product rendered in wood, metal, and glass;/turntable|Six angles of your product in one grid;/assemblysteps|Step-by-step assembly panels of your product;/isometricproduct|Isometric 3D render on a clean background;/insidethebox|Unboxing layout with everything that ships inside'],
+    ['Ads & Marketing Creatives', '/staticad|A scroll-stopping static ad with headline and CTA;/offerad|Discount or launch offer creative with urgency;/storyad|9:16 Instagram story ad with tap-through layout;/retargetad|Reminder-style ad for people who left the cart;/carouselad|A five-slide carousel ad, one benefit per slide;/adset|Five ad variations with different hooks to test;/bannerad|Web banner sizes: leaderboard, square, skyscraper;/emailheader|Hero graphic sized for the top of an email;/billboard|Your ad mocked up on a real highway billboard;/landingmock|Landing page mockup with your product above the fold;/busstopad|Your ad on a city bus shelter at night;/appstoreshots|App Store screenshot set with captions;/magazinead|Full-page glossy magazine ad layout;/subwayad|Your ad on a subway platform poster;/comparisonad|Us vs them side-by-side ad creative;/uglyad|Deliberately rough, native-looking ad that blends in;/testimonialad|Ad built around a customer quote and photo;/adstoryboard|Six-frame storyboard for a video ad concept;/bts|Behind-the-scenes shots that make a solo brand look like a team;/productlaunch|A launch-day ad with your product front and center'],
+    ['Branding & Logos', '/logoconcepts|Six logo directions for your brand name;/letterhead|Branded letterhead and envelope set;/wordmark|A clean typographic wordmark logo;/brandmerch|Your logo on tees, caps, mugs, and totes;/iconlogo|A simple symbol-only logo mark;/storefront|Your brand on a real shop sign and window;/mascotdesign|A brand mascot character with personality;/appicon|An app icon in iOS and Android styles;/brandboard|Full brand board: logo, colors, type, imagery;/favicon|A tiny, readable favicon version of your logo;/colorpalette|A five-color palette swatch sheet with hex codes;/monogram|An elegant initials monogram;/patterndesign|A repeating brand pattern for packaging and print;/logomotion|Key frames showing how your logo could animate;/businesscard|Front and back business card mockup;/rebrand|Your current logo modernized in three directions'],
+    ['Social Media Graphics', '/tiktokcover|TikTok video cover with large readable text;/carouselcover|Instagram carousel cover slide that stops the scroll;/memeformat|Your idea turned into a clean meme layout;/quotecard|A shareable quote graphic in your brand style;/announcementpost|Launch or news announcement graphic;/instagrid|Nine posts designed to look great as one grid;/eventflyer|Event flyer with date, place, and headline;/storycover|Highlight cover icons for your Instagram profile;/countdownpost|Countdown graphic: 3 days, 2 days, 1 day;/linkedinbanner|LinkedIn header banner sized correctly;/statgraphic|One big number with a short caption graphic;/youtubebanner|YouTube channel banner with safe zones respected;/podcastcover|Square podcast cover art with the show name;/twitterheader|X profile header image;/profilepic|A clean, recognizable profile picture at any size;/pinterestpin|Tall Pinterest pin with title text;/reelcover|Reels cover image that matches your feed;/beforeafterpost|A before and after split post for your feed'],
+    ['Mockups & Packaging', '/packagingdesign|Full packaging design for your product;/laptopmockup|Your website shown on a laptop on a desk;/boxmockup|Your design on a realistic shipping box;/tshirtmockup|Your design printed on a worn tee;/bottlelabel|A bottle or jar label mocked up on the product;/postermockup|Your poster framed on a real wall;/bagmockup|Branded pouch or bag with your design;/menudesign|A restaurant menu layout in your style;/canmockup|Beverage can with your label wrapped around it;/shelfshot|Your product on a retail shelf next to competitors;/bookcover|Front cover design for your book or ebook;/giftbox|Premium gift box presentation of your product;/phonemockup|Your app or site shown on a phone screen;/stickersheet|A die-cut sticker sheet of your brand icons'],
+    ['Food, Interiors & Real Estate', '/foodshot|Restaurant-quality photo of any dish;/floorplan3d|A 3D floor plan from a sketch or description;/menuphoto|Overhead menu photo with clean plating;/gardenplan|Your backyard redesigned as a landscaped garden;/drinkshot|Cocktail or coffee shot with condensation and steam;/kitchenreno|Your kitchen with new cabinets and counters;/recipecard|A visual recipe card with the finished dish;/listingphoto|Bright, wide real estate photo of any room;/roomredesign|Your room redesigned in a style you name;/officespace|Your workspace redesigned for focus;/virtualstaging|Empty room furnished for a listing photo;/nightshot|The same building at dusk with lights on;/exteriorrender|Curb appeal render of a house facade;/moodboard|A styled mood board for a space or project'],
+    ['Illustration & Art Styles', '/watercolor|Your subject painted in loose watercolor;/stainedglass|Your subject as a stained glass window;/oilpainting|Classic oil painting with visible brushwork;/tattoodesign|A tattoo design on clean paper, stencil-ready;/pixelart|Retro 16-bit pixel art version;/childrensbook|Soft childrens book illustration;/lineart|Minimal single-line black ink drawing;/graffiti|Your word or logo as street art on a wall;/popart|Bold pop-art halftone poster;/vectorflat|Flat vector illustration with simple shapes;/sketchbook|Pencil sketch with light shading;/cartoonme|You as a clean cartoon character;/lowpoly|Low-poly geometric 3D illustration;/3dcharacter|A stylized 3D character render of your subject;/claymation|Stop-motion clay figure look;/papercut|Layered paper-cut craft illustration;/embroidery|Your design as a stitched embroidery patch;/origami|Refolds any object or animal as paper origami'],
+    ['Infographics & Explainers', '/infographic|A clean infographic laying out your key points;/orgchart|Visual org chart with photo placeholders;/processdiagram|How-it-works diagram in four steps;/roadmapgraphic|Product roadmap graphic by quarter;/comparisonchart|Visual side-by-side comparison chart;/pricingtable|Designed pricing table with three tiers;/statposter|Data poster with big numbers and icons;/checklistgraphic|A printable visual checklist;/timelineposter|Visual timeline of your company or story;/howtoillustration|Illustrated how-to panels for a task;/iconset|Twelve matching icons for your app or site;/anatomyof|A labeled anatomy-of breakdown of anything;/mapgraphic|A styled map graphic with your locations marked;/slidevisual|One presentation slide visual, no bullet points'],
+    ['Video Codes', '/productreel|A 15-second vertical product reel with text overlays;/livingphoto|A still photo animated with gentle movement;/unboxingvideo|An unboxing clip of your product, POV style;/adsequence|Three cuts of the same ad for different platforms;/testimonialvideo|A talking-head style customer review clip;/tutorialvideo|A quick how-to-use-it demo clip;/cinematicproduct|Slow, cinematic product footage with lens flares;/dronefootage|Aerial flyover of a place or property;/logoreveal|A short animated logo reveal;/timelapse|A time-lapse style build or transformation;/beforeaftervideo|A before and after transition video;/facelessvideo|A faceless b-roll video for a voiceover;/explainerclip|A short animated explainer of how it works;/stickmanexplainer|A stick-figure cartoon explaining your idea;/motionposter|Your poster brought to life with subtle motion;/loopvideo|A seamless looping hero video for your website;/earthzoomout|Camera pulls back from you all the way out to space;/earthzoom|Camera dives from space through the clouds down to you;/eyesin|Camera dives into your eye and out into a new world;/vanish|Your body disappears and your clothes drop to the floor;/infiniteclones|Copies of you keep piling out of a tiny car;/cutout|The world around you splits into paper cutout layers;/disintegrate|You crumble away into dust and floating particles;/facepunch|A slow-motion punch lands right on your face;/atomic|A huge blast goes off behind you and the wind hits you;/buildingexplosion|A building explodes behind you with debris flying;/studioslide|Copies of you glide past each other in 3D layers;/wildride|A fast spinning camera that whips around you;/smashandgrab|You smash a car window, grab the product and run;/incline|The world tilts and things slide past while you stay put;/highflip|Camera flips over your head into a new scene;/streetcolossus|You become a giant towering over the city streets;/selfception|An endless zoom into a tiny you that you are holding;/actnatural|You freeze mid-move while the world keeps going;/worldmorph|The landscape lifts and folds up around you;/lacewalker|A tiny you tightrope-walks between giant objects;/burningman|A flaming double of you reaches out to shake your hand;/melt|You melt into a shiny puddle on the ground;/boardingpass|Walk through giant plane tickets into new cities;/monsterdab|A giant creature crashes down from the sky behind you;/architecturewave|Buildings behind you bend and ripple like water;/clones|Clones of you copy your moves as you walk to camera;/scrapbook|A collage video with close-up panels of your outfit;/pigeons|You glide through the city on pigeons like roller skates;/skatedog|You ride a dachshund like a skateboard, doing tricks;/dolphinride|You surf on a dolphin like it is a surfboard;/superstar|Your face fills a stadium screen as the crowd films;/moonwalk|You walk across the Moon with the Earth behind you;/stickerpeel|A giant hand peels you off the wall like a sticker;/selfietwin|Your twin walks in, takes a selfie with you, vanishes;/racetrack|A selfie walk on a race track as cars blast past you;/orbitalpresence|You as a cosmic giant sitting on Earth among the stars;/y2kpaparazzi|A grainy 2000s paparazzi clip of you leaving a hotel;/flameon|You burst into flames in a fiery transformation;/thundergod|Your eyes glow as lightning crackles around you;/turningmetal|Your skin turns into shiny chrome or gold;/levitate|You slowly float up off the ground;/agentreveal|You glitch and morph into a sharp-suited secret agent;/turntostone|You harden and crack into a gray stone statue;/angelwings|Wings spread open from behind your shoulders;/moneyrain|Cash falls around you in slow motion;/giantgrab|A giant hand reaches down from the sky and grabs you;/crashzoom|A fast, dramatic zoom straight into your face;/turntoice|You slowly freeze over and turn to ice;/redcarpet|Your red carpet entrance with flashing cameras;/kpopidol|You as a K-pop idol performing on a lit-up stage;/cloudsurf|You surf through dreamy pink clouds;/thisisfine|You in the burning room from the This Is Fine meme']
+  ];
+
+  var GPT_CODES = [];
+  GPT_RAW.forEach(function (g) {
+    var catName = g[0];
+    g[1].split(';').forEach(function (entry) {
+      var parts = entry.split('|');
+      if (parts.length < 2) return;
+      var code = parts[0].trim();
+      var desc = parts.slice(1).join('|').trim();
+      var isVid = catName === 'Video Codes' || /\(video\)/i.test(desc);
+      GPT_CODES.push({
+        id: 'code-' + code.replace('/', ''),
+        code: code,
+        desc: desc.replace(/\s*\(video\)\s*$/i, ''),
+        cat: catName,
+        video: isVid
+      });
+    });
+  });
+  var GPT_CATS = GPT_RAW.map(function (g) { return g[0]; });
+
+  window.PF = {
+    CATEGORIES: CATEGORIES, TEMPLATES: templates,
+    ANGLES: ANGLES, LIGHTING: LIGHTING, MOODS: MOODS, ASPECTS: ASPECTS, SWATCHES: SWATCHES,
+    DEFAULT_ACTIONS: DEFAULT_ACTIONS, DEFAULT_NEGATIVES: DEFAULT_NEGATIVES,
+    GPT_CODES: GPT_CODES, GPT_CATS: GPT_CATS,
+    FGARMENTS: FGARMENTS, FPOSE_GROUPS: FPOSE_GROUPS, FTEMPLATES: FTEMPLATES,
+    FABRICS: FABRICS, FMODEL_LOOKS: FMODEL_LOOKS, FMODEL_AGES: FMODEL_AGES,
+    FSKIN_TONES: FSKIN_TONES, FHAIR: FHAIR, FFRAMING: FFRAMING,
+    FCAMPAIGNS: FCAMPAIGNS, FSETS: FSETS, FLIGHTING: FLIGHTING, FMOODS: FMOODS,
+    FQUALITY: FQUALITY, FCOLORS: FCOLORS
+  };
+})();
+</script>
+
+<!-- ===================== APP ===================== -->
+<script>
+(function () {
+  'use strict';
+
+  var LS = { HISTORY:'pb_history', FAVORITES:'pb_favorites', CUSTOM:'pb_custom_templates', SETTINGS:'pb_settings' };
+
+  var QUALITY = ['8k resolution','hyper-detailed','photorealistic textures','sharp focus','masterpiece','award-winning photography'];
+  var STYLE_OPTIONS = ['Photorealistic','Cinematic Film Still','Studio Photography','Digital Illustration','Oil Painting','Watercolor','Anime/Manga','3D Octane Render','Cyberpunk','Vintage 1980s Polaroid','Minimalist Vector','Pencil Sketch','Unreal Engine 5'];
+  var LENSES = ['16mm Wide','35mm Street','50mm Prime','85mm Portrait','200mm Telephoto','Macro 100mm'];
+  var APERTURES = ['f/1.4 (creamy bokeh)','f/2.8','f/8 (sharp throughout)','Tilt-Shift miniature effect'];
+  var FILMS = ['Kodak Portra 400','Fujifilm Velvia','Black & White Ilford HP5','IMAX 70mm'];
+  var BACKGROUNDS = ['Solid Studio Backdrop','Cyberpunk Neon Street','Minimalist Modern Living Room','Misty Pine Forest','Luxury Marble Tabletop','Outer Space / Nebula','Sunlit Beach','Abstract Gradient','Transparent/Isolated White'];
+  var EDIT_TYPES = ['Background Replacement','Outfit/Object Change','Garment Swap','Virtual Try-On','Fabric/Material Change','Colourway Change','Fit/Size Visualization','Style Transfer','Lighting/Color Grading','Upscale/Restore','Add/Remove Element'];
+
+  var PILL_GROUPS = {
+    editType:{multi:false,options:EDIT_TYPES,stateKey:'editType'},
+    styles:{multi:true,options:STYLE_OPTIONS,stateKey:'styles'},
+    angle:{multi:false,options:PF.ANGLES,stateKey:'angle'},
+    lens:{multi:false,options:LENSES,stateKey:'lens'},
+    aperture:{multi:false,options:APERTURES,stateKey:'aperture'},
+    film:{multi:false,options:FILMS,stateKey:'film'},
+    background:{multi:false,options:BACKGROUNDS,stateKey:'background'},
+    lighting:{multi:false,options:PF.LIGHTING,stateKey:'lighting'},
+    mood:{multi:false,options:PF.MOODS,stateKey:'mood'},
+    quality:{multi:true,options:QUALITY,stateKey:'quality'},
+    aspect:{multi:false,options:PF.ASPECTS,stateKey:'aspect'},
+    /* fashion */
+    fabric:{multi:false,options:PF.FABRICS,stateKey:'fabric'},
+    modelLook:{multi:false,options:PF.FMODEL_LOOKS,stateKey:'modelLook'},
+    modelAge:{multi:false,options:PF.FMODEL_AGES,stateKey:'modelAge'},
+    skinTone:{multi:false,options:PF.FSKIN_TONES,stateKey:'skinTone'},
+    hair:{multi:false,options:PF.FHAIR,stateKey:'hair'},
+    framing:{multi:false,options:PF.FFRAMING,stateKey:'framing'},
+    fAngle:{multi:false,options:PF.ANGLES,stateKey:'fAngle'},
+    fLens:{multi:false,options:LENSES,stateKey:'fLens'},
+    campaignType:{multi:false,options:PF.FCAMPAIGNS,stateKey:'campaignType'},
+    fSet:{multi:false,options:PF.FSETS,stateKey:'fSet'},
+    fLighting:{multi:false,options:PF.FLIGHTING,stateKey:'fLighting'},
+    fMood:{multi:false,options:PF.FMOODS,stateKey:'fMood'},
+    fQuality:{multi:true,options:PF.FQUALITY,stateKey:'fQuality'}
+  };
+
+  function freshState() {
+    return {
+      mode:'t2i', subject:'', action:'',
+      editType:'', instruction:'',
+      preserveFace:true, preservePose:true, preserveLighting:false, preserveGarment:true,
+      styles:[], angle:'', lens:'', aperture:'', film:'',
+      background:'', hexColor:'#1E293B', hexEnabled:false,
+      lighting:'', mood:'', quality:[],
+      platform:'universal', aspect:'', negative:'',
+      chatgptCode:'', chatgptDetail:'',
+      garmentGroup:'', garmentItem:'', garmentDetail:'', fabric:'',
+      colorHex:'#1E293B', colorHexOn:false,
+      modelLook:'', modelAge:'', skinTone:'', hair:'',
+      poseGroup:'', poseItem:'',
+      framing:'', fAngle:'', fLens:'',
+      campaignType:'', fSet:'', fLighting:'', fMood:'', fQuality:[]
+    };
+  }
+
+  var state = freshState();
+  var activeCategory = 'all';
+  var searchTerm = '';
+  var drawerTab = 'history';
+  var genTimer = null;
+  var modalAction = null;
+  var toastInstance = null;
+  var gptSearchTerm = '';
+  var gptCatFilter = 'all';
+
+  var Storage = {
+    get:function (k,f) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } },
+    set:function (k,v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn(e); } },
+    push:function (k,item,max) { var a = this.get(k,[]); a.unshift(item); if (max && a.length > max) a.length = max; this.set(k,a); return a; },
+    remove:function (k,id) { var a = this.get(k,[]).filter(function (x) { return x.id !== id; }); this.set(k,a); return a; }
+  };
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function joinList(a) { if (!a.length) return ''; if (a.length === 1) return a[0]; return a.slice(0,-1).join(', ') + ' and ' + a[a.length-1]; }
+  function isValidHex(v) { return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(v || '').trim()); }
+  function expandHex(v) { v = v.trim(); return v.length === 4 ? '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3] : v; }
+  function aspectValue(a) { var m = String(a || '').match(/(\d+:\d+)/); return m ? m[1] : a; }
+  function cleanText(t) { return String(t || '').replace(/(,\s*)+/g,', ').replace(/,\s*\./g,'.').replace(/\s{2,}/g,' ').replace(/^[,\s]+|[,\s]+$/g,'').trim(); }
+  function weightForSD(t) { return t.split(', ').map(function (p) { return QUALITY.indexOf(p.trim()) !== -1 ? '(' + p.trim() + ':1.2)' : p; }).join(', '); }
+
+  function toast(msg) {
+    document.getElementById('toastBody').textContent = msg;
+    if (!toastInstance) toastInstance = new bootstrap.Toast(document.getElementById('toast'), { delay:1800 });
+    toastInstance.show();
+  }
+
+  function applyPlatform(positive, negative, aspect, platform) {
+    if (platform === 'midjourney') {
+      if (aspect) positive += ' --ar ' + aspectValue(aspect);
+      positive += ' --stylize 250 --v 6.1';
+      if (negative.trim()) positive += ' --no ' + negative.trim();
+    } else if (platform === 'sd') {
+      positive = weightForSD(positive);
+      if (aspect) positive += ', ' + aspectValue(aspect) + ' aspect ratio';
+    } else {
+      if (aspect) positive += ', ' + aspectValue(aspect) + ' aspect ratio';
+    }
+    var neg = (platform === 'sd' || platform === 'midjourney') ? negative.trim() : '';
+    return { positive: positive, negative: neg };
+  }
+
+  /* ---------------- compilers ---------------- */
+  function compileChatGPT() {
+    var out = (state.chatgptCode || '').trim();
+    if (state.chatgptDetail.trim()) out = out ? out + ' ' + state.chatgptDetail.trim() : state.chatgptDetail.trim();
+    return { positive: out, negative: '' };
+  }
+
+  function compileFashion() {
+    var s = state, bits = [];
+    var campaign = s.campaignType || 'Fashion photograph';
+    var model = [];
+    if (s.modelAge) model.push(s.modelAge);
+    if (s.modelLook) model.push(s.modelLook);
+    if (s.skinTone) model.push(s.skinTone + ' skin');
+    if (s.hair) model.push(s.hair);
+    var modelPhrase = 'a model' + (model.length ? ' ' + model.join(', ') : '');
+
+    var garment = '';
+    if (s.garmentItem) {
+      garment = (s.fabric ? s.fabric + ' ' : '') + s.garmentItem;
+      if (s.garmentDetail.trim()) garment += ', ' + s.garmentDetail.trim();
+      if (s.colorHexOn && isValidHex(s.colorHex)) garment += ' in ' + expandHex(s.colorHex).toUpperCase();
+    }
+
+    var head = campaign + ' of ' + modelPhrase;
+    if (garment) head += ', wearing ' + garment;
+
+    bits.push(head);
+    if (s.poseItem) bits.push(s.poseItem);
+    if (s.framing) bits.push(s.framing + ' framing');
+    if (s.fAngle) bits.push(s.fAngle);
+    if (s.fLens) bits.push('shot on a ' + s.fLens + ' lens');
+    if (s.fSet) bits.push('on location at ' + s.fSet);
+    if (s.fLighting) bits.push(s.fLighting);
+    if (s.fMood) bits.push(s.fMood);
+    if (s.fQuality.length) bits.push(s.fQuality.join(', '));
+
+    var positive = cleanText(bits.join(', '));
+    return applyPlatform(positive, s.negative, s.aspect, s.platform);
+  }
+
+  function compileGeneric() {
+    var s = state, mods = [];
+    if (s.styles.length) mods.push(s.styles.join(', '));
+    if (s.angle) mods.push(s.angle);
+    var gear = [s.lens, s.aperture, s.film].filter(Boolean);
+    if (gear.length) mods.push(gear.join(', '));
+    if (s.hexEnabled && isValidHex(s.hexColor)) mods.push('isolated against a solid studio backdrop in exact hex color ' + expandHex(s.hexColor).toUpperCase());
+    else if (s.background) mods.push(s.background);
+    if (s.lighting) mods.push(s.lighting);
+    if (s.mood) mods.push(s.mood);
+    if (s.quality.length) mods.push(s.quality.join(', '));
+
+    var positive = '';
+    if (s.mode === 'i2i') {
+      var lead = [], locks = [];
+      if (s.preserveFace) locks.push("the subject's face");
+      if (s.preservePose) locks.push('the original pose');
+      if (s.preserveLighting) locks.push('the original lighting');
+      if (s.preserveGarment) locks.push('the garment silhouette and fit');
+      if (locks.length) lead.push('Keep ' + joinList(locks) + ' unchanged');
+      if (s.editType) lead.push('Edit: ' + s.editType);
+      if (s.instruction.trim()) lead.push(s.instruction.trim());
+      positive = lead.join('. ');
+      if (positive && mods.length) positive += '. ' + mods.join(', ');
+      else if (mods.length) positive = mods.join(', ');
+    } else {
+      var core = [];
+      if (s.subject.trim()) core.push(s.subject.trim());
+      if (s.action.trim()) core.push(s.action.trim());
+      positive = core.join(', ');
+      if (positive && mods.length) positive += ', ' + mods.join(', ');
+      else if (mods.length) positive = mods.join(', ');
+    }
+    positive = cleanText(positive);
+    return applyPlatform(positive, s.negative, s.aspect, s.platform);
+  }
+
+  function compile() {
+    if (state.platform === 'chatgpt') return compileChatGPT();
+    if (state.mode === 'fashion') return compileFashion();
+    return compileGeneric();
+  }
+
+  /* ---------------- pill rendering ---------------- */
+  function renderPills() {
+    document.querySelectorAll('.pf-pills[data-group]').forEach(function (el) {
+      var group = el.dataset.group, cfg = PILL_GROUPS[group];
+      if (!cfg) return;
+      el.innerHTML = '';
+      cfg.options.forEach(function (opt) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pf-pill'; b.dataset.value = opt; b.textContent = opt;
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click', function () { togglePill(group, opt); });
+        el.appendChild(b);
+      });
+    });
+  }
+
+  function togglePill(group, value) {
+    var cfg = PILL_GROUPS[group];
+    if (cfg.multi) {
+      var arr = state[cfg.stateKey], i = arr.indexOf(value);
+      if (i >= 0) arr.splice(i,1); else arr.push(value);
+    } else {
+      state[cfg.stateKey] = (state[cfg.stateKey] === value) ? '' : value;
+    }
+    syncUI(); scheduleGenerate();
+  }
+
+  function renderSwatches() {
+    var wrap = document.getElementById('swatches');
+    wrap.innerHTML = '';
+    PF.SWATCHES.forEach(function (sw) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pf-swatch'; b.style.background = sw.hex;
+      b.title = sw.name + ' ' + sw.hex; b.setAttribute('aria-label', sw.name + ' ' + sw.hex);
+      b.addEventListener('click', function () {
+        state.hexColor = sw.hex;
+        document.getElementById('hexPicker').value = sw.hex;
+        document.getElementById('hexText').value = sw.hex;
+        scheduleGenerate();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderFashionSwatches() {
+    var wrap = document.getElementById('fSwatches');
+    wrap.innerHTML = '';
+    PF.FCOLORS.concat(PF.SWATCHES.slice(0,4)).forEach(function (sw) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pf-swatch'; b.style.background = sw.hex;
+      b.title = sw.name + ' ' + sw.hex; b.setAttribute('aria-label', sw.name + ' ' + sw.hex);
+      b.addEventListener('click', function () {
+        state.colorHex = sw.hex;
+        document.getElementById('fHexPicker').value = sw.hex;
+        document.getElementById('fHexText').value = sw.hex.toUpperCase();
+        document.getElementById('fHexError').hidden = true;
+        document.getElementById('fHexText').classList.remove('is-invalid-pf');
+        scheduleGenerate();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  /* ---------------- fashion dynamic pills ---------------- */
+  function renderGarmentGroups() {
+    var wrap = document.getElementById('garmentGroupPills');
+    wrap.innerHTML = '';
+    PF.FGARMENTS.forEach(function (g) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pf-pill'; b.textContent = g.name; b.dataset.value = g.key;
+      b.addEventListener('click', function () {
+        state.garmentGroup = (state.garmentGroup === g.key) ? '' : g.key;
+        state.garmentItem = '';
+        syncUI(); scheduleGenerate();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderGarmentItems() {
+    var wrap = document.getElementById('garmentPills');
+    wrap.innerHTML = '';
+    var g = PF.FGARMENTS.find(function (x) { return x.key === state.garmentGroup; });
+    if (!g) {
+      wrap.innerHTML = '<span class="text-secondary small">Pick a garment category above to see items.</span>';
+      return;
+    }
+    g.items.forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pf-pill'; b.textContent = item; b.dataset.value = item;
+      b.addEventListener('click', function () {
+        state.garmentItem = (state.garmentItem === item) ? '' : item;
+        syncUI(); scheduleGenerate();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderPoseGroups() {
+    var sel = document.getElementById('poseGroupSelect');
+    sel.innerHTML = '<option value="">All pose categories</option>';
+    PF.FPOSE_GROUPS.forEach(function (g) {
+      var o = document.createElement('option');
+      o.value = g.key; o.textContent = g.name + ' (' + g.items.length + ')';
+      sel.appendChild(o);
+    });
+    sel.value = state.poseGroup || '';
+    var total = PF.FPOSE_GROUPS.reduce(function (n,g) { return n + g.items.length; }, 0);
+    document.getElementById('poseCountHint').textContent = total + ' poses';
+  }
+
+  function renderPosePills() {
+    var wrap = document.getElementById('posePills');
+    wrap.innerHTML = '';
+    var groups = state.poseGroup
+      ? PF.FPOSE_GROUPS.filter(function (g) { return g.key === state.poseGroup; })
+      : PF.FPOSE_GROUPS;
+    groups.forEach(function (g) {
+      var head = document.createElement('div');
+      head.style.cssText = 'width:100%;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pf-muted);margin:6px 0 0';
+      head.textContent = g.name;
+      wrap.appendChild(head);
+      g.items.forEach(function (item) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pf-pill'; b.textContent = item; b.dataset.value = item;
+        b.addEventListener('click', function () {
+          state.poseItem = (state.poseItem === item) ? '' : item;
+          syncUI(); scheduleGenerate();
+        });
+        wrap.appendChild(b);
+      });
+    });
+  }
+
+  /* ---------------- template library ---------------- */
+  function renderCategoryChips() {
+    var wrap = document.getElementById('tplCats');
+    wrap.innerHTML = '';
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'pf-chip is-active'; all.textContent = 'All'; all.dataset.cat = 'all';
+    wrap.appendChild(all);
+    PF.CATEGORIES.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pf-chip'; b.textContent = c.short; b.title = c.name; b.dataset.cat = c.key;
+      wrap.appendChild(b);
+    });
+    var f = document.createElement('button');
+    f.type = 'button'; f.className = 'pf-chip chip-fashion'; f.textContent = '👗 Fashion'; f.dataset.cat = 'fashion';
+    wrap.appendChild(f);
+    var g = document.createElement('button');
+    g.type = 'button'; g.className = 'pf-chip chip-gpt'; g.textContent = '✦ ChatGPT Codes'; g.dataset.cat = 'chatgpt';
+    wrap.appendChild(g);
+
+    wrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pf-chip');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      wrap.querySelectorAll('.pf-chip').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      renderTemplates();
+    });
+  }
+
+  function getAllTemplates() {
+    return PF.TEMPLATES.concat(PF.FTEMPLATES, Storage.get(LS.CUSTOM, []));
+  }
+
+  function renderTemplates() {
+    var grid = document.getElementById('tplGrid');
+    var empty = document.getElementById('tplEmpty');
+    var q = searchTerm.toLowerCase().trim();
+
+    if (activeCategory === 'chatgpt') {
+      var codes = PF.GPT_CODES.slice();
+      if (q) codes = codes.filter(function (c) { return c.code.toLowerCase().indexOf(q) !== -1 || c.desc.toLowerCase().indexOf(q) !== -1 || c.cat.toLowerCase().indexOf(q) !== -1; });
+      document.getElementById('tplCount').textContent = codes.length;
+      grid.innerHTML = '';
+      if (!codes.length) { empty.hidden = false; return; }
+      empty.hidden = true;
+      codes.forEach(function (c) {
+        var card = document.createElement('button');
+        card.type = 'button'; card.className = 'pf-tpl is-gpt';
+        card.innerHTML = '<span class="pf-tpl-title is-code">' + escapeHtml(c.code) + (c.video ? '<span class="pf-video-badge">Video</span>' : '') + '</span>' +
+          '<span class="pf-tpl-meta">' + escapeHtml(c.desc) + '</span>' +
+          '<span class="pf-tpl-cat">' + escapeHtml(c.cat) + '</span>';
+        card.addEventListener('click', function () { applyChatGPTCode(c); });
+        grid.appendChild(card);
+      });
+      return;
+    }
+
+    var list = getAllTemplates().filter(function (t) {
+      if (activeCategory !== 'all' && t.key !== activeCategory) return false;
+      if (!q) return true;
+      var hay = (t.title + ' ' + t.category + ' ' + (t.subject || '') + ' ' + (t.instruction || '') + ' ' + (t.garmentItem || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    document.getElementById('tplCount').textContent = list.length;
+    grid.innerHTML = '';
+    if (!list.length) { empty.hidden = false; return; }
+    empty.hidden = true;
+
+    list.forEach(function (t) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'pf-tpl' + (t.key === 'fashion' ? ' is-fashion' : '');
+      card.innerHTML =
+        '<span class="pf-tpl-title">' + escapeHtml(t.title) + '</span>' +
+        '<span class="pf-tpl-meta">' + escapeHtml(t.category) + '</span>' +
+        (t.key === 'fashion' ? '<span class="pf-tpl-cat cat-fashion">Fashion</span>' : '');
+      card.addEventListener('click', function () { applyTemplate(t); });
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- apply templates ---------------- */
+  function applyTemplate(t) {
+    state.mode = t.mode || 't2i';
+    if (t.mode === 'fashion') {
+      state.garmentGroup = t.garmentGroup || '';
+      state.garmentItem = t.garmentItem || '';
+      state.garmentDetail = t.garmentDetail || '';
+      state.fabric = t.fabric || '';
+      state.colorHex = t.colorHex || '#1E293B';
+      state.colorHexOn = !!t.colorHexOn;
+      state.modelLook = t.modelLook || '';
+      state.modelAge = t.modelAge || '';
+      state.skinTone = t.skinTone || '';
+      state.hair = t.hair || '';
+      state.poseGroup = t.poseGroup || '';
+      state.poseItem = t.poseItem || '';
+      state.framing = t.framing || '';
+      state.fAngle = t.fAngle || '';
+      state.fLens = t.fLens || '';
+      state.campaignType = t.campaignType || '';
+      state.fSet = t.fSet || '';
+      state.fLighting = t.fLighting || '';
+      state.fMood = t.fMood || '';
+      state.fQuality = t.fQuality ? t.fQuality.slice() : [];
+    } else if (state.mode === 'i2i') {
+      state.instruction = t.instruction || t.subject || '';
+      state.editType = t.editType || '';
+    } else {
+      state.subject = t.subject || '';
+      state.action = t.action || '';
+    }
+    if (t.key !== 'fashion') {
+      state.styles = t.style ? [t.style] : [];
+      state.angle = t.angle || '';
+      state.lens = t.lens || '';
+      state.aperture = t.aperture || '';
+      state.film = t.film || '';
+      state.background = t.background || '';
+      state.hexColor = t.hexColor || '#1E293B';
+      state.hexEnabled = false;
+      state.lighting = t.lighting || '';
+      state.mood = t.mood || '';
+      state.quality = t.quality ? t.quality.slice() : [];
+    }
+    state.aspect = t.aspectRatio || t.aspect || '';
+    state.negative = t.negativePrompt || '';
+    syncUI(); generate(); recordHistory();
+    toast('Template applied');
+  }
+
+  function applyChatGPTCode(c) {
+    state.platform = 'chatgpt';
+    state.chatgptCode = c.code;
+    syncUI(); generate(); recordHistory();
+    toast('Code applied: ' + c.code);
+  }
+
+  /* ---------------- sync ---------------- */
+  function applyModeVisibility() {
+    var isFashion = state.mode === 'fashion';
+    document.querySelectorAll('[data-generic="1"]').forEach(function (el) { el.hidden = isFashion; });
+    document.querySelectorAll('[data-fashion="1"]').forEach(function (el) { el.hidden = !isFashion; });
+    document.getElementById('subjectSection').hidden = isFashion || state.mode === 'i2i';
+    document.getElementById('editSection').hidden = isFashion || state.mode !== 'i2i';
+    document.getElementById('chatgptSection').hidden = state.platform !== 'chatgpt';
+  }
+
+  function syncUI() {
+    document.querySelectorAll('input[name="modeRadio"]').forEach(function (r) { r.checked = (r.value === state.mode); });
+    applyModeVisibility();
+
+    document.getElementById('subjectInput').value = state.subject;
+    document.getElementById('actionInput').value = state.action;
+    document.getElementById('instructionInput').value = state.instruction;
+    document.getElementById('preserveFace').checked = state.preserveFace;
+    document.getElementById('preservePose').checked = state.preservePose;
+    document.getElementById('preserveLighting').checked = state.preserveLighting;
+    document.getElementById('preserveGarment').checked = state.preserveGarment;
+
+    document.getElementById('hexPicker').value = expandHex(state.hexColor);
+    document.getElementById('hexText').value = expandHex(state.hexColor).toUpperCase();
+    document.getElementById('hexToggle').checked = state.hexEnabled;
+    document.getElementById('hexText').classList.remove('is-invalid-pf');
+    document.getElementById('hexError').hidden = true;
+
+    document.getElementById('fHexPicker').value = expandHex(state.colorHex);
+    document.getElementById('fHexText').value = expandHex(state.colorHex).toUpperCase();
+    document.getElementById('fHexToggle').checked = state.colorHexOn;
+    document.getElementById('fHexText').classList.remove('is-invalid-pf');
+    document.getElementById('fHexError').hidden = true;
+
+    document.getElementById('garmentDetail').value = state.garmentDetail;
+    document.getElementById('negativeInput').value = state.negative;
+    document.getElementById('chatgptDetail').value = state.chatgptDetail;
+    document.getElementById('chatgptSelected').textContent = state.chatgptCode || 'none';
+
+    document.querySelectorAll('input[name="platform"]').forEach(function (r) { r.checked = (r.value === state.platform); });
+
+    document.querySelectorAll('.pf-pills[data-group]').forEach(function (el) {
+      var cfg = PILL_GROUPS[el.dataset.group];
+      if (!cfg) return;
+      var val = state[cfg.stateKey];
+      var sel = Array.isArray(val) ? val : (val ? [val] : []);
+      el.querySelectorAll('.pf-pill').forEach(function (b) {
+        var on = sel.indexOf(b.dataset.value) !== -1;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+
+    document.querySelectorAll('#garmentGroupPills .pf-pill').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.value === state.garmentGroup);
+    });
+    document.querySelectorAll('#garmentPills .pf-pill').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.value === state.garmentItem);
+    });
+    document.querySelectorAll('#posePills .pf-pill').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.value === state.poseItem);
+    });
+
+    document.getElementById('poseGroupSelect').value = state.poseGroup || '';
+    updateNegativeVisibility();
+  }
+
+  function updateNegativeVisibility() {
+    var show = (state.platform === 'sd' || state.platform === 'midjourney');
+    document.getElementById('negativeWrap').hidden = !show;
+    document.getElementById('negativeHint').textContent = state.platform === 'chatgpt'
+      ? 'Negative prompt does not apply to ChatGPT short codes.'
+      : (show ? 'Exclusions will be applied to the output.' : 'Only used with Stable Diffusion or Midjourney formatting.');
+    document.getElementById('negativeHintOut').textContent = state.platform === 'midjourney'
+      ? 'Embedded as --no inside the prompt above.'
+      : (state.platform === 'sd' ? 'Sent as the separate negative prompt field.' : '');
+  }
+
+  function scheduleGenerate() { clearTimeout(genTimer); genTimer = setTimeout(generate, 120); }
+
+  function generate() {
+    var out = compile();
+    document.getElementById('positiveOutput').value = out.positive;
+    document.getElementById('negativeOutput').value = out.negative;
+    updateCounts();
+  }
+
+  function updateCounts() {
+    var t = document.getElementById('positiveOutput').value || '';
+    document.getElementById('charCount').textContent = t.length + ' characters';
+    document.getElementById('wordCount').textContent = (t.trim() ? t.trim().split(/\s+/).length : 0) + ' words';
+  }
+
+  function recordHistory() {
+    var out = compile();
+    if (!out.positive.trim()) return;
+    Storage.push(LS.HISTORY, {
+      id: uid(), timestamp: Date.now(), mode: state.mode,
+      promptText: out.positive, negativeText: out.negative, platform: state.platform,
+      stateObject: JSON.parse(JSON.stringify(state))
+    }, 50);
+    if (drawerTab === 'history') renderDrawer();
+  }
+
+  function restoreState(obj) {
+    if (!obj) return;
+    state = Object.assign(freshState(), JSON.parse(JSON.stringify(obj)));
+    ['styles','quality','fQuality'].forEach(function (k) { if (!Array.isArray(state[k])) state[k] = state[k] ? [state[k]] : []; });
+    renderGarmentItems(); renderPosePills();
+    syncUI(); generate();
+    toast('Preset loaded');
+  }
+
+  /* ---------------- random / variation ---------------- */
+  function randomFashion() {
+    var g = pick(PF.FGARMENTS);
+    var pg = pick(PF.FPOSE_GROUPS);
+    state.garmentGroup = g.key;
+    state.garmentItem = pick(g.items);
+    state.fabric = pick(PF.FABRICS);
+    state.colorHex = pick(PF.FCOLORS).hex;
+    state.colorHexOn = false;
+    state.modelLook = pick(PF.FMODEL_LOOKS);
+    state.modelAge = pick(PF.FMODEL_AGES);
+    state.skinTone = pick(PF.FSKIN_TONES);
+    state.hair = pick(PF.FHAIR);
+    state.poseGroup = pg.key;
+    state.poseItem = pick(pg.items);
+    state.framing = pick(PF.FFRAMING);
+    state.fAngle = pick(PF.ANGLES);
+    state.fLens = pick(LENSES);
+    state.campaignType = pick(PF.FCAMPAIGNS);
+    state.fSet = pick(PF.FSETS);
+    state.fLighting = pick(PF.FLIGHTING);
+    state.fMood = pick(PF.FMOODS);
+    state.fQuality = [pick(PF.FQUALITY)];
+    state.aspect = pick(PF.ASPECTS);
+    state.negative = 'extra fingers, deformed hands, distorted garment, warped fabric, mannequin look, plastic skin, watermark, text';
+    renderGarmentItems(); renderPosePills();
+    syncUI(); generate(); recordHistory();
+    toast('Fashion look generated 🎲');
+  }
+
+  function randomize() {
+    if (state.platform === 'chatgpt') {
+      state.chatgptCode = pick(PF.GPT_CODES).code;
+      syncUI(); generate(); recordHistory(); toast('Surprise! ' + state.chatgptCode); return;
+    }
+    if (state.mode === 'fashion') { randomFashion(); return; }
+    var t = pick(getAllTemplates().filter(function (x) { return x.mode !== 'fashion'; }));
+    applyTemplate(t);
+    state.angle = pick(PF.ANGLES);
+    state.lighting = pick(PF.LIGHTING);
+    state.mood = pick(PF.MOODS);
+    state.aspect = pick(PF.ASPECTS);
+    state.quality = [];
+    for (var i = 0; i < 2; i++) { var q = pick(QUALITY); if (state.quality.indexOf(q) === -1) state.quality.push(q); }
+    syncUI(); generate(); recordHistory(); toast('Surprise! 🎲');
+  }
+
+  function variation() {
+    if (state.platform === 'chatgpt') {
+      var cur = PF.GPT_CODES.find(function (c) { return c.code === state.chatgptCode; });
+      var pool = cur ? PF.GPT_CODES.filter(function (c) { return c.cat === cur.cat && c.code !== cur.code; }) : PF.GPT_CODES;
+      if (!pool.length) pool = PF.GPT_CODES;
+      state.chatgptCode = pick(pool).code;
+      syncUI(); generate(); recordHistory(); toast('Variation: ' + state.chatgptCode); return;
+    }
+    if (state.mode === 'fashion') {
+      var pg = pick(PF.FPOSE_GROUPS);
+      state.poseGroup = pg.key;
+      state.poseItem = pick(pg.items);
+      state.fSet = pick(PF.FSETS);
+      state.fLighting = pick(PF.FLIGHTING);
+      state.fAngle = pick(PF.ANGLES);
+      state.fMood = pick(PF.FMOODS);
+      renderPosePills();
+      syncUI(); generate(); recordHistory(); toast('Variation generated');
+      return;
+    }
+    if (state.styles.length) state.styles = [pick(STYLE_OPTIONS)];
+    state.angle = pick(PF.ANGLES);
+    state.lighting = pick(PF.LIGHTING);
+    state.mood = pick(PF.MOODS);
+    syncUI(); generate(); recordHistory(); toast('Variation generated');
+  }
+
+  /* ---------------- copy / modal ---------------- */
+  function copyText(text) {
+    if (!text) { toast('Nothing to copy'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied!'); }).catch(function () { fallbackCopy(text); });
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Copied!'); } catch (e) { toast('Copy failed'); }
+    ta.remove();
+  }
+  function openNameModal(title, cb) {
+    document.getElementById('nameModalTitle').textContent = title;
+    document.getElementById('nameModalInput').value = '';
+    modalAction = cb;
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('nameModal')).show();
+  }
+
+  /* ---------------- drawer ---------------- */
+  function renderDrawer() {
+    var body = document.getElementById('drawerBody');
+    body.innerHTML = '';
+    if (drawerTab === 'history') {
+      var hist = Storage.get(LS.HISTORY, []);
+      if (!hist.length) { body.innerHTML = '<p class="text-secondary small text-center py-4">No history yet. Generate a prompt to get started.</p>'; return; }
+      hist.forEach(function (i) { body.appendChild(historyItem(i)); });
+    } else if (drawerTab === 'favorites') {
+      var favs = Storage.get(LS.FAVORITES, []);
+      if (!favs.length) { body.innerHTML = '<p class="text-secondary small text-center py-4">No favorites yet.</p>'; return; }
+      favs.forEach(function (i) { body.appendChild(favItem(i)); });
+    } else {
+      var customs = Storage.get(LS.CUSTOM, []);
+      if (!customs.length) { body.innerHTML = '<p class="text-secondary small text-center py-4">No custom templates yet.</p>'; return; }
+      customs.forEach(function (i) { body.appendChild(customItem(i)); });
+    }
+  }
+
+  function tagClass(platform, mode) {
+    if (platform === 'chatgpt') return ' is-gpt';
+    if (mode === 'fashion') return ' is-fashion';
+    return '';
+  }
+
+  function historyItem(item) {
+    var div = document.createElement('div'); div.className = 'pf-item';
+    div.innerHTML =
+      '<div class="pf-item-head"><span class="pf-item-tag' + tagClass(item.platform, item.mode) + '">' + escapeHtml(item.platform || 'universal') + '</span><span>' + escapeHtml(new Date(item.timestamp).toLocaleString()) + '</span></div>' +
+      '<p class="pf-item-text">' + escapeHtml(item.promptText || '') + '</p>' +
+      '<div class="pf-item-actions"><button class="btn btn-sm btn-outline-primary" data-act="load">Load</button><button class="btn btn-sm btn-outline-secondary" data-act="copy">Copy</button><button class="btn btn-sm btn-outline-danger" data-act="del">Delete</button></div>';
+    div.querySelector('[data-act="load"]').addEventListener('click', function () { if (item.stateObject) restoreState(item.stateObject); else toast('No saved state'); });
+    div.querySelector('[data-act="copy"]').addEventListener('click', function () { copyText(item.promptText || ''); });
+    div.querySelector('[data-act="del"]').addEventListener('click', function () { Storage.remove(LS.HISTORY, item.id); renderDrawer(); toast('Deleted'); });
+    return div;
+  }
+
+  function favItem(item) {
+    var div = document.createElement('div'); div.className = 'pf-item';
+    var s = item.stateObject || {}, parts = [];
+    if (s.chatgptCode) parts.push(s.chatgptCode);
+    if (s.garmentItem) parts.push(s.garmentItem);
+    if (s.subject) parts.push(s.subject);
+    if (s.instruction) parts.push(s.instruction);
+    if (s.poseItem) parts.push(s.poseItem);
+    var plat = s.platform || 'universal';
+    div.innerHTML =
+      '<div class="pf-item-head"><span class="pf-item-tag' + tagClass(plat, s.mode) + '">★ ' + escapeHtml(item.name || 'Preset') + '</span><span>' + escapeHtml(new Date(item.timestamp).toLocaleString()) + '</span></div>' +
+      '<p class="pf-item-text">' + escapeHtml(parts.join(' · ') || 'Saved configuration') + '</p>' +
+      '<div class="pf-item-actions"><button class="btn btn-sm btn-outline-primary" data-act="load">Load</button><button class="btn btn-sm btn-outline-danger" data-act="del">Delete</button></div>';
+    div.querySelector('[data-act="load"]').addEventListener('click', function () { restoreState(item.stateObject); });
+    div.querySelector('[data-act="del"]').addEventListener('click', function () { Storage.remove(LS.FAVORITES, item.id); renderDrawer(); toast('Deleted'); });
+    return div;
+  }
+
+  function customItem(item) {
+    var div = document.createElement('div'); div.className = 'pf-item';
+    div.innerHTML =
+      '<div class="pf-item-head"><span class="pf-item-tag">＋ ' + escapeHtml(item.title || 'Template') + '</span><span>' + escapeHtml(item.category || 'Custom') + '</span></div>' +
+      '<p class="pf-item-text">' + escapeHtml(item.garmentItem || item.subject || item.instruction || '') + '</p>' +
+      '<div class="pf-item-actions"><button class="btn btn-sm btn-outline-primary" data-act="load">Load</button><button class="btn btn-sm btn-outline-danger" data-act="del">Delete</button></div>';
+    div.querySelector('[data-act="load"]').addEventListener('click', function () { applyTemplate(item); });
+    div.querySelector('[data-act="del"]').addEventListener('click', function () { Storage.remove(LS.CUSTOM, item.id); renderTemplates(); renderDrawer(); toast('Deleted'); });
+    return div;
+  }
+
+  /* ---------------- chatgpt picker ---------------- */
+  function renderChatGPTCodeGrid() {
+    var grid = document.getElementById('chatgptCodeGrid');
+    var codes = PF.GPT_CODES.slice();
+    if (gptCatFilter !== 'all') codes = codes.filter(function (c) { return c.cat === gptCatFilter; });
+    if (gptSearchTerm) {
+      var q = gptSearchTerm.toLowerCase();
+      codes = codes.filter(function (c) { return c.code.toLowerCase().indexOf(q) !== -1 || c.desc.toLowerCase().indexOf(q) !== -1 || c.cat.toLowerCase().indexOf(q) !== -1; });
+    }
+    grid.innerHTML = '';
+    if (!codes.length) { grid.innerHTML = '<p class="text-secondary small p-2 mb-0">No codes match.</p>'; return; }
+    codes.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chatgpt-code-item' + (state.chatgptCode === c.code ? ' is-active' : '');
+      b.innerHTML = '<code>' + escapeHtml(c.code) + (c.video ? ' <span class="pf-video-badge">Video</span>' : '') + '</code><span class="cc-desc">' + escapeHtml(c.desc) + '</span>';
+      b.title = c.cat + ' — ' + c.desc;
+      b.addEventListener('click', function () {
+        state.chatgptCode = c.code;
+        syncUI(); renderChatGPTCodeGrid(); scheduleGenerate();
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  function populateChatGPTCatFilter() {
+    var sel = document.getElementById('chatgptCatFilter');
+    sel.innerHTML = '<option value="all">All categories</option>';
+    PF.GPT_CATS.forEach(function (n) {
+      var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o);
+    });
+    sel.addEventListener('change', function (e) { gptCatFilter = e.target.value; renderChatGPTCodeGrid(); });
+  }
+
+  /* ---------------- theme / export ---------------- */
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '🌙' : '☀️';
+    var s = Storage.get(LS.SETTINGS, { theme:'dark', defaultPlatform:'universal' });
+    s.theme = theme; Storage.set(LS.SETTINGS, s);
+  }
+
+  function exportJSON() {
+    var payload = { exportedAt: new Date().toISOString(), version: 3,
+      pb_history: Storage.get(LS.HISTORY, []), pb_favorites: Storage.get(LS.FAVORITES, []),
+      pb_custom_templates: Storage.get(LS.CUSTOM, []), pb_settings: Storage.get(LS.SETTINGS, {}) };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'promptforge-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Exported JSON');
+  }
+
+  function importJSON(file) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var d = JSON.parse(e.target.result);
+        if (d.pb_history) Storage.set(LS.HISTORY, d.pb_history);
+        if (d.pb_favorites) Storage.set(LS.FAVORITES, d.pb_favorites);
+        if (d.pb_custom_templates) Storage.set(LS.CUSTOM, d.pb_custom_templates);
+        if (d.pb_settings) Storage.set(LS.SETTINGS, d.pb_settings);
+        if (d.pb_settings && d.pb_settings.theme) setTheme(d.pb_settings.theme);
+        renderTemplates(); renderDrawer(); toast('Import complete');
+      } catch (err) { toast('Invalid JSON file'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- events ---------------- */
+  function bindEvents() {
+    document.querySelectorAll('input[name="modeRadio"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        state.mode = r.value;
+        syncUI(); scheduleGenerate();
+      });
+    });
+
+    document.getElementById('subjectInput').addEventListener('input', function (e) { state.subject = e.target.value; scheduleGenerate(); });
+    document.getElementById('actionInput').addEventListener('input', function (e) { state.action = e.target.value; scheduleGenerate(); });
+    document.getElementById('instructionInput').addEventListener('input', function (e) { state.instruction = e.target.value; scheduleGenerate(); });
+    document.getElementById('garmentDetail').addEventListener('input', function (e) { state.garmentDetail = e.target.value; scheduleGenerate(); });
+
+    document.getElementById('preserveFace').addEventListener('change', function (e) { state.preserveFace = e.target.checked; scheduleGenerate(); });
+    document.getElementById('preservePose').addEventListener('change', function (e) { state.preservePose = e.target.checked; scheduleGenerate(); });
+    document.getElementById('preserveLighting').addEventListener('change', function (e) { state.preserveLighting = e.target.checked; scheduleGenerate(); });
+    document.getElementById('preserveGarment').addEventListener('change', function (e) { state.preserveGarment = e.target.checked; scheduleGenerate(); });
+
+    function bindHex(pickerId, textId, errorId, toggleId, key, toggleKey) {
+      var picker = document.getElementById(pickerId), text = document.getElementById(textId),
+          error = document.getElementById(errorId), toggle = document.getElementById(toggleId);
+      picker.addEventListener('input', function (e) {
+        state[key] = e.target.value;
+        text.value = e.target.value.toUpperCase();
+        text.classList.remove('is-invalid-pf'); error.hidden = true;
+        scheduleGenerate();
+      });
+      text.addEventListener('input', function () {
+        var v = text.value.trim();
+        if (isValidHex(v)) {
+          text.classList.remove('is-invalid-pf'); error.hidden = true;
+          state[key] = expandHex(v); picker.value = expandHex(v);
+          scheduleGenerate();
+        } else { text.classList.add('is-invalid-pf'); error.hidden = false; }
+      });
+      text.addEventListener('blur', function () {
+        if (isValidHex(text.value.trim())) {
+          var n = expandHex(text.value.trim()).toUpperCase();
+          text.value = n; state[key] = n; picker.value = n;
+          text.classList.remove('is-invalid-pf'); error.hidden = true;
+        }
+      });
+      toggle.addEventListener('change', function (e) { state[toggleKey] = e.target.checked; scheduleGenerate(); });
+    }
+    bindHex('hexPicker','hexText','hexError','hexToggle','hexColor','hexEnabled');
+    bindHex('fHexPicker','fHexText','fHexError','fHexToggle','colorHex','colorHexOn');
+
+    document.getElementById('negativeInput').addEventListener('input', function (e) { state.negative = e.target.value; scheduleGenerate(); });
+    document.getElementById('chatgptDetail').addEventListener('input', function (e) { state.chatgptDetail = e.target.value; scheduleGenerate(); });
+    document.getElementById('chatgptSearch').addEventListener('input', function (e) { gptSearchTerm = e.target.value; renderChatGPTCodeGrid(); });
+
+    document.getElementById('poseGroupSelect').addEventListener('change', function (e) {
+      state.poseGroup = e.target.value;
+      state.poseItem = '';
+      renderPosePills(); syncUI(); scheduleGenerate();
+    });
+
+    document.querySelectorAll('input[name="platform"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        state.platform = r.value;
+        syncUI();
+        if (state.platform === 'chatgpt') renderChatGPTCodeGrid();
+        scheduleGenerate();
+      });
+    });
+
+    document.getElementById('positiveOutput').addEventListener('input', updateCounts);
+
+    document.getElementById('generateBtn').addEventListener('click', function () { generate(); recordHistory(); toast('Prompt generated'); });
+    document.getElementById('randomBtn').addEventListener('click', randomize);
+    document.getElementById('variationBtn').addEventListener('click', variation);
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      state = freshState();
+      renderGarmentItems(); renderPosePills();
+      syncUI(); generate(); toast('Reset to defaults');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      var pos = document.getElementById('positiveOutput').value;
+      var neg = document.getElementById('negativeOutput').value;
+      var showNeg = !document.getElementById('negativeWrap').hidden;
+      copyText(pos + (showNeg && neg ? '\n\nNegative prompt:\n' + neg : ''));
+      recordHistory();
+    });
+
+    document.getElementById('favBtn').addEventListener('click', function () {
+      openNameModal('Save to Favorites', function (name) {
+        Storage.push(LS.FAVORITES, { id: uid(), name: name, timestamp: Date.now(), stateObject: JSON.parse(JSON.stringify(state)) });
+        renderDrawer(); toast('Saved to Favorites');
+      });
+    });
+
+    document.getElementById('tplSaveBtn').addEventListener('click', function () {
+      openNameModal('Save as Template', function (name) {
+        var t = Object.assign({}, JSON.parse(JSON.stringify(state)), {
+          id: 'custom-' + uid(), category: 'My Templates', key: 'custom', title: name, custom: true
+        });
+        t.mode = state.mode;
+        Storage.push(LS.CUSTOM, t);
+        renderTemplates(); renderDrawer(); toast('Saved as template');
+      });
+    });
+
+    document.getElementById('nameModalSave').addEventListener('click', function () {
+      var v = document.getElementById('nameModalInput').value.trim();
+      if (!v) return;
+      if (modalAction) modalAction(v);
+      bootstrap.Modal.getInstance(document.getElementById('nameModal')).hide();
+    });
+    document.getElementById('nameModalInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') document.getElementById('nameModalSave').click();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-bs-theme');
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('input[name="dtab"]').forEach(function (r) {
+      r.addEventListener('change', function () { if (r.checked) { drawerTab = r.value; renderDrawer(); } });
+    });
+    document.getElementById('openDrawer').addEventListener('click', renderDrawer);
+
+    document.getElementById('exportBtn').addEventListener('click', exportJSON);
+    document.getElementById('importBtn').addEventListener('click', function () { document.getElementById('importFile').click(); });
+    document.getElementById('importFile').addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) { importJSON(e.target.files[0]); e.target.value = ''; }
+    });
+
+    document.getElementById('tplSearch').addEventListener('input', function (e) { searchTerm = e.target.value; renderTemplates(); });
+
+    document.getElementById('outputFab').addEventListener('click', function () { document.getElementById('outputPanel').classList.add('is-open'); });
+    document.getElementById('closeSheet').addEventListener('click', function () { document.getElementById('outputPanel').classList.remove('is-open'); });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); generate(); recordHistory(); toast('Prompt generated'); }
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    var settings = Storage.get(LS.SETTINGS, { theme:'dark', defaultPlatform:'universal' });
+    setTheme(settings.theme || 'dark');
+    if (settings.defaultPlatform) state.platform = settings.defaultPlatform;
+
+    renderPills();
+    renderSwatches();
+    renderFashionSwatches();
+    renderGarmentGroups();
+    renderGarmentItems();
+    renderPoseGroups();
+    renderPosePills();
+    renderCategoryChips();
+    renderTemplates();
+    populateChatGPTCatFilter();
+    renderChatGPTCodeGrid();
+    renderDrawer();
+    bindEvents();
+    syncUI();
+    generate();
+
+    var totalPoses = PF.FPOSE_GROUPS.reduce(function (n,g) { return n + g.items.length; }, 0);
+    console.log('[PromptForge] ' + PF.TEMPLATES.length + ' templates · ' + PF.FTEMPLATES.length + ' fashion · ' + PF.GPT_CODES.length + ' ChatGPT codes · ' + totalPoses + ' poses');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
